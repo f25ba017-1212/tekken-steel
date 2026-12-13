@@ -38,6 +38,18 @@ header{background:var(--white);color:var(--text-main);padding:0 20px;height:var(
 .hdr-search input{width:100%;padding:8px 14px 8px 34px;border:1px solid var(--border-soft);background:var(--bg-page);border-radius:8px;font-family:var(--font);font-size:13px;color:var(--text-main);}
 .hdr-search input:focus{outline:none;border-color:var(--brand-accent);background:#fff;}
 .hdr-search::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.5;}
+.search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--border-soft);border-radius:10px;box-shadow:0 10px 28px rgba(16,24,40,.14);max-height:420px;overflow-y:auto;z-index:60;}
+.search-results.show{display:block;}
+.sr-header{font-size:11px;font-weight:700;color:var(--text-sub);padding:9px 14px 5px;}
+.sr-empty{font-size:12.5px;color:var(--text-sub);padding:14px;text-align:center;}
+.sr-item{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;cursor:pointer;border-top:1px solid #f1f3f7;}
+.sr-item:first-of-type{border-top:none;}
+.sr-item:hover{background:#f4f8fd;}
+.sr-ic{font-size:15px;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.sr-body{min-width:0;flex:1;}
+.sr-title{font-size:11px;font-weight:700;color:var(--brand-dark);margin-bottom:1px;}
+.sr-snippet{font-size:12.5px;color:var(--text-main);line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.sr-snippet mark{background:#fff3b0;color:inherit;border-radius:2px;padding:0 1px;}
 .hdr-right{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex-shrink:0;}
 .hdr-info{display:flex;align-items:center;gap:8px;text-align:right;font-size:11px;color:var(--text-sub);}
 .hdr-date{font-size:12px;color:var(--text-sub);font-weight:700;}
@@ -109,6 +121,19 @@ header{background:var(--white);color:var(--text-main);padding:0 20px;height:var(
 /* SECTION LABEL */
 .section-label{font-size:12px;font-weight:800;color:var(--brand-dark);margin-bottom:12px;padding-left:10px;border-left:3px solid var(--brand-accent);letter-spacing:.02em;}
 
+/* TOP SUMMARY（常に目に入る固定ダイジェストバー） */
+.top-summary{position:sticky;top:var(--topbar-h);z-index:40;display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--border-soft);border-radius:12px;padding:8px 10px;margin-bottom:16px;box-shadow:0 2px 10px rgba(16,24,40,.07);}
+.ts-item{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:9px;cursor:pointer;font-size:12.5px;color:var(--text-main);transition:background .15s;flex:1;min-width:150px;}
+.ts-item:hover{background:#f1f4f9;}
+.ts-icon{font-size:15px;flex-shrink:0;}
+.ts-text{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.ts-label{color:var(--text-sub);font-size:10.5px;font-weight:700;letter-spacing:.02em;}
+.ts-val{font-weight:800;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ts-item.ts-warn .ts-val{color:#c62828;}
+.ts-item.ts-ok .ts-val{color:#2e7d32;}
+#ts-notice-count{display:inline-block;background:#f9a825;color:#fff;font-size:10px;font-weight:800;padding:1px 7px;border-radius:10px;margin-left:4px;}
+@media(max-width:700px){.top-summary{gap:6px;}.ts-item{min-width:120px;font-size:11.5px;padding:5px 8px;}}
+
 /* GRID */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 
@@ -127,6 +152,12 @@ header{background:var(--white);color:var(--text-main);padding:0 20px;height:var(
 .card-status{font-size:11px;color:var(--text-sub);display:flex;align-items:center;gap:4px;}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0;}
 .dot-ok{background:#43a047;}.dot-warn{background:#fb8c00;}.dot-danger{background:#e53935;}
+.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;line-height:1.3;max-width:100%;}
+.status-badge .dot{box-shadow:0 0 0 2px rgba(255,255,255,.6);}
+.status-badge.badge-ok{background:#e6f4ea;color:#1b5e20;}
+.status-badge.badge-warn{background:#fff3e0;color:#c8630a;}
+.status-badge.badge-danger{background:#fdecea;color:#c62828;animation:pulse-danger 2s ease-in-out infinite;}
+@keyframes pulse-danger{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.0);}50%{box-shadow:0 0 0 4px rgba(198,40,40,.12);}}
 .btn{display:block;width:100%;padding:8px;background:#f3f5f9;color:var(--brand-dark);border:1px solid var(--border-soft);border-radius:6px;cursor:pointer;font-size:12.5px;font-weight:700;font-family:var(--font);transition:background .2s;}
 .btn:hover{background:var(--brand-accent);color:#fff;border-color:var(--brand-accent);}
 .card-edit-btn{display:none;position:absolute;top:10px;right:10px;background:#f3f5f9;border:1px solid var(--border-soft);border-radius:4px;color:var(--text-sub);cursor:pointer;font-size:11px;padding:2px 7px;font-family:var(--font);}
@@ -272,7 +303,11 @@ footer{text-align:center;padding:16px;font-size:11px;color:var(--text-sub);borde
     <h1>鐵建 現場ポータル</h1>
   </div>
   <div class="hdr-search">
-    <input type="text" id="global-search" placeholder="メニューを検索…" oninput="filterPortal(this.value)">
+    <input type="text" id="global-search" placeholder="メニュー・マニュアル・ヒヤリハットなどを検索…" autocomplete="off"
+      oninput="filterPortal(this.value)"
+      onfocus="if(this.value.trim())document.getElementById('search-results').classList.add('show')"
+      onblur="setTimeout(()=>document.getElementById('search-results').classList.remove('show'),150)">
+    <div class="search-results" id="search-results"></div>
   </div>
   <div class="hdr-right">
     <div class="hdr-info">
@@ -303,6 +338,26 @@ footer{text-align:center;padding:16px;font-size:11px;color:var(--text-sub);borde
   <!-- MAIN -->
   <div class="main-content">
     <div class="container">
+
+      <!-- TOP SUMMARY（お知らせ・朝礼担当・WBGT・気象警報を常時表示） -->
+      <div class="top-summary" id="top-summary">
+        <div class="ts-item" onclick="document.querySelector('.notice').scrollIntoView({behavior:'smooth',block:'center'})">
+          <span class="ts-icon">📢</span>
+          <span class="ts-text"><span class="ts-label" id="ts-notice-label">お知らせ</span><span class="ts-val" id="ts-notice-val">—</span></span>
+        </div>
+        <div class="ts-item" onclick="openSection('morning')">
+          <span class="ts-icon">👷</span>
+          <span class="ts-text"><span class="ts-label" id="ts-duty-label">本日の朝礼担当</span><span class="ts-val" id="ts-duty-name">—</span></span>
+        </div>
+        <div class="ts-item" id="ts-wbgt-item" onclick="document.getElementById('weather-bar').scrollIntoView({behavior:'smooth',block:'center'})">
+          <span class="ts-icon">🌡️</span>
+          <span class="ts-text"><span class="ts-label">WBGT</span><span class="ts-val" id="ts-wbgt-val">—</span></span>
+        </div>
+        <div class="ts-item" id="ts-warn-item" onclick="document.getElementById('weather-bar').scrollIntoView({behavior:'smooth',block:'center'})">
+          <span class="ts-icon">🚨</span>
+          <span class="ts-text"><span class="ts-label" id="ts-warn-label">気象警報</span><span class="ts-val" id="ts-warn-val">—</span></span>
+        </div>
+      </div>
 
       <!-- LANG BAR -->
       <div id="lang-bar">
@@ -536,16 +591,16 @@ const DEFAULT = {
    ===================================================== */
 const I18N = {
   ja:{noticeTitle:"📢 本日のお知らせ",menuLabel:"各種機能メニュー",openBtn:"開く",editBtn:"✏️ 編集",editMode:"✏️ 編集",editEnd:"✅ 編集終了",langBtn:"🌐 言語",transBtn:"✍️ 翻訳",saveBtn:"💾 保存",addRow:"＋ 行を追加",addNotice:"＋ 追加",wxLocation:"現在地",wxTemp:"気温",wxHum:"湿度",wxWeather:"天気",wxWbgt:"WBGT目安",wxRefresh:"↻ 更新",footer:"© 2025 鐵建株式会社　現場ポータルシステム — 安全第一",
-    siteTitle:"鐵建 現場ポータル",searchPlaceholder:"メニューを検索…",userLabel:"👤 管理者",cloudLocalOnly:"💻 ローカル保存のみ（クラウド未設定）",logoutBtn:"🔓 ログアウト",reorderBtn:"📐 並び替え",menuFolderTitle:"📁 機能メニュー",loadingText:"読み込み中…",emptyMenuText:"メニューがありません",noticeAddPlaceholder:"新しいお知らせを入力…",langBarLabel:"表示言語：",wxWarnLabel:"🚨 気象警報",fetchingText:"取得中…",wxUpdatePrefix:"最終更新: ",wxFetchFail:"取得失敗（ネットワーク確認）",wxWarningNone:"発表なし",wxWarningFail:"取得失敗",
+    siteTitle:"鐵建 現場ポータル",searchPlaceholder:"メニュー・マニュアル・ヒヤリハットなどを検索…",userLabel:"👤 管理者",cloudLocalOnly:"💻 ローカル保存のみ（クラウド未設定）",logoutBtn:"🔓 ログアウト",reorderBtn:"📐 並び替え",menuFolderTitle:"📁 機能メニュー",loadingText:"読み込み中…",emptyMenuText:"メニューがありません",noticeAddPlaceholder:"新しいお知らせを入力…",langBarLabel:"表示言語：",wxWarnLabel:"🚨 気象警報",fetchingText:"取得中…",wxUpdatePrefix:"最終更新: ",wxFetchFail:"取得失敗（ネットワーク確認）",wxWarningNone:"発表なし",wxWarningFail:"取得失敗",tsNoticeLabel:"お知らせ",tsNoticeVal:"本日 {n}件",tsDutyLabel:"本日の朝礼担当",tsWarnLabel:"気象警報",tsWaiting:"取得中…",searchResultsHeader:"検索結果",searchNoResults:"一致する項目がありません",searchMore:"件 一致",
     postCountFmt:"投稿数：{n}件",suggestionCountFmt:"提案数：{n}件（採用：{a}件）",dutyTodayFmt:"本日担当：{name}",heatStatusFmt:"{tempLabel}:{temp}℃ / WBGT:{wbgt}℃ {lv}"},
   vi:{noticeTitle:"📢 Thông báo hôm nay",menuLabel:"Menu chức năng",openBtn:"Mở",editBtn:"✏️ Sửa",editMode:"✏️ Chỉnh sửa",editEnd:"✅ Kết thúc",langBtn:"🌐 Ngôn ngữ",transBtn:"✍️ Dịch",saveBtn:"💾 Lưu",addRow:"＋ Thêm hàng",addNotice:"＋ Thêm",wxLocation:"Vị trí",wxTemp:"Nhiệt độ",wxHum:"Độ ẩm",wxWeather:"Thời tiết",wxWbgt:"Chỉ số WBGT",wxRefresh:"↻ Làm mới",footer:"© 2025 Tekken Corporation — An toàn trên hết",
-    siteTitle:"Cổng thông tin công trường Tekken",searchPlaceholder:"Tìm menu…",userLabel:"👤 Quản trị viên",cloudLocalOnly:"💻 Chỉ lưu cục bộ (chưa thiết lập đám mây)",logoutBtn:"🔓 Đăng xuất",reorderBtn:"📐 Sắp xếp lại",menuFolderTitle:"📁 Menu chức năng",loadingText:"Đang tải…",emptyMenuText:"Không có menu",noticeAddPlaceholder:"Nhập thông báo mới…",langBarLabel:"Ngôn ngữ hiển thị:",wxWarnLabel:"🚨 Cảnh báo thời tiết",fetchingText:"Đang lấy dữ liệu…",wxUpdatePrefix:"Cập nhật lần cuối: ",wxFetchFail:"Lấy dữ liệu thất bại (kiểm tra mạng)",wxWarningNone:"Không có cảnh báo",wxWarningFail:"Lấy dữ liệu thất bại",
+    siteTitle:"Cổng thông tin công trường Tekken",searchPlaceholder:"Tìm menu, hướng dẫn, báo cáo…",userLabel:"👤 Quản trị viên",cloudLocalOnly:"💻 Chỉ lưu cục bộ (chưa thiết lập đám mây)",logoutBtn:"🔓 Đăng xuất",reorderBtn:"📐 Sắp xếp lại",menuFolderTitle:"📁 Menu chức năng",loadingText:"Đang tải…",emptyMenuText:"Không có menu",noticeAddPlaceholder:"Nhập thông báo mới…",langBarLabel:"Ngôn ngữ hiển thị:",wxWarnLabel:"🚨 Cảnh báo thời tiết",fetchingText:"Đang lấy dữ liệu…",wxUpdatePrefix:"Cập nhật lần cuối: ",wxFetchFail:"Lấy dữ liệu thất bại (kiểm tra mạng)",wxWarningNone:"Không có cảnh báo",wxWarningFail:"Lấy dữ liệu thất bại",tsNoticeLabel:"Thông báo",tsNoticeVal:"Hôm nay {n}",tsDutyLabel:"Người phụ trách họp sáng hôm nay",tsWarnLabel:"Cảnh báo thời tiết",tsWaiting:"Đang lấy dữ liệu…",searchResultsHeader:"Kết quả tìm kiếm",searchNoResults:"Không có kết quả phù hợp",searchMore:" kết quả",
     postCountFmt:"Số bài đăng: {n}",suggestionCountFmt:"Số đề xuất: {n} (đã áp dụng: {a})",dutyTodayFmt:"Người phụ trách hôm nay: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}"},
   pt:{noticeTitle:"📢 Avisos de hoje",menuLabel:"Menu de funções",openBtn:"Abrir",editBtn:"✏️ Editar",editMode:"✏️ Editar",editEnd:"✅ Concluir",langBtn:"🌐 Idioma",transBtn:"✍️ Traduzir",saveBtn:"💾 Salvar",addRow:"＋ Adicionar linha",addNotice:"＋ Adicionar",wxLocation:"Local",wxTemp:"Temperatura",wxHum:"Umidade",wxWeather:"Clima",wxWbgt:"Índice WBGT",wxRefresh:"↻ Atualizar",footer:"© 2025 Tekken Corporation — Segurança em primeiro lugar",
-    siteTitle:"Portal de Obra Tekken",searchPlaceholder:"Pesquisar menu…",userLabel:"👤 Administrador",cloudLocalOnly:"💻 Apenas armazenamento local (nuvem não configurada)",logoutBtn:"🔓 Sair",reorderBtn:"📐 Reordenar",menuFolderTitle:"📁 Menu de funções",loadingText:"Carregando…",emptyMenuText:"Nenhum menu disponível",noticeAddPlaceholder:"Digite um novo aviso…",langBarLabel:"Idioma de exibição:",wxWarnLabel:"🚨 Alerta meteorológico",fetchingText:"Obtendo…",wxUpdatePrefix:"Última atualização: ",wxFetchFail:"Falha ao obter dados (verifique a rede)",wxWarningNone:"Nenhum alerta",wxWarningFail:"Falha ao obter",
+    siteTitle:"Portal de Obra Tekken",searchPlaceholder:"Pesquisar menu, manuais, relatos…",userLabel:"👤 Administrador",cloudLocalOnly:"💻 Apenas armazenamento local (nuvem não configurada)",logoutBtn:"🔓 Sair",reorderBtn:"📐 Reordenar",menuFolderTitle:"📁 Menu de funções",loadingText:"Carregando…",emptyMenuText:"Nenhum menu disponível",noticeAddPlaceholder:"Digite um novo aviso…",langBarLabel:"Idioma de exibição:",wxWarnLabel:"🚨 Alerta meteorológico",fetchingText:"Obtendo…",wxUpdatePrefix:"Última atualização: ",wxFetchFail:"Falha ao obter dados (verifique a rede)",wxWarningNone:"Nenhum alerta",wxWarningFail:"Falha ao obter",tsNoticeLabel:"Avisos",tsNoticeVal:"Hoje {n}",tsDutyLabel:"Responsável da reunião de hoje",tsWarnLabel:"Alerta meteorológico",tsWaiting:"Obtendo…",searchResultsHeader:"Resultados da busca",searchNoResults:"Nenhum resultado encontrado",searchMore:" resultados",
     postCountFmt:"Publicações: {n}",suggestionCountFmt:"Sugestões: {n} (adotadas: {a})",dutyTodayFmt:"Responsável de hoje: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}"},
   my:{noticeTitle:"📢 ယနေ့သတိပေးချက်",menuLabel:"လုပ်ငန်းစဉ်မီနူး",openBtn:"ဖွင့်ရန်",editBtn:"✏️ တည်းဖြတ်",editMode:"✏️ တည်းဖြတ်",editEnd:"✅ ပြီးဆုံး",langBtn:"🌐 ဘာသာစကား",transBtn:"✍️ ဘာသာပြန်",saveBtn:"💾 သိမ်းဆည်း",addRow:"＋ တန်းထပ်ထည့်",addNotice:"＋ ထည့်သည်",wxLocation:"တည်နေရာ",wxTemp:"အပူချိန်",wxHum:"စိုထိုင်းဆ",wxWeather:"မိုးလေဝသ",wxWbgt:"WBGT ညွှန်းကိန်း",wxRefresh:"↻ ပြောင်းလဲ",footer:"© 2025 Tekken ကုမ္ပဏီ — ဘေးကင်းရေးကို ဦးစားပေးသည်",
-    siteTitle:"Tekken လုပ်ငန်းခွင် ပေါ်တယ်",searchPlaceholder:"မီနူးရှာရန်…",userLabel:"👤 စီမံခန့်ခွဲသူ",cloudLocalOnly:"💻 စက်တွင်းသိမ်းဆည်းမှုသာ（cloud မသတ်မှတ်ရသေး）",logoutBtn:"🔓 ထွက်ရန်",reorderBtn:"📐 အစီအစဉ်ပြန်လည်စီစဉ်ရန်",menuFolderTitle:"📁 လုပ်ဆောင်ချက် မီနူး",loadingText:"ဖွင့်နေသည်…",emptyMenuText:"မီနူးမရှိပါ",noticeAddPlaceholder:"သတိပေးချက်အသစ် ရိုက်ထည့်ပါ…",langBarLabel:"ပြသရန်ဘာသာစကား：",wxWarnLabel:"🚨 မိုးလေဝသသတိပေးချက်",fetchingText:"ရယူနေသည်…",wxUpdatePrefix:"နောက်ဆုံးအပ်ဒိတ်： ",wxFetchFail:"ရယူမရပါ（ကွန်ရက်စစ်ဆေးပါ）",wxWarningNone:"ကြေညာချက်မရှိ",wxWarningFail:"ရယူမရပါ",
+    siteTitle:"Tekken လုပ်ငန်းခွင် ပေါ်တယ်",searchPlaceholder:"မီနူး၊ လမ်းညွှန်၊ မှတ်တမ်းများ ရှာရန်…",userLabel:"👤 စီမံခန့်ခွဲသူ",cloudLocalOnly:"💻 စက်တွင်းသိမ်းဆည်းမှုသာ（cloud မသတ်မှတ်ရသေး）",logoutBtn:"🔓 ထွက်ရန်",reorderBtn:"📐 အစီအစဉ်ပြန်လည်စီစဉ်ရန်",menuFolderTitle:"📁 လုပ်ဆောင်ချက် မီနူး",loadingText:"ဖွင့်နေသည်…",emptyMenuText:"မီနူးမရှိပါ",noticeAddPlaceholder:"သတိပေးချက်အသစ် ရိုက်ထည့်ပါ…",langBarLabel:"ပြသရန်ဘာသာစကား：",wxWarnLabel:"🚨 မိုးလေဝသသတိပေးချက်",fetchingText:"ရယူနေသည်…",wxUpdatePrefix:"နောက်ဆုံးအပ်ဒိတ်： ",wxFetchFail:"ရယူမရပါ（ကွန်ရက်စစ်ဆေးပါ）",wxWarningNone:"ကြေညာချက်မရှိ",wxWarningFail:"ရယူမရပါ",tsNoticeLabel:"သတိပေးချက်",tsNoticeVal:"ယနေ့ {n} ခု",tsDutyLabel:"ယနေ့ နံနက်ခင်းစည်းဝေးတာဝန်ခံ",tsWarnLabel:"မိုးလေဝသသတိပေးချက်",tsWaiting:"ရယူနေသည်…",searchResultsHeader:"ရှာဖွေမှုရလဒ်",searchNoResults:"ကိုက်ညီသောအရာမရှိပါ",searchMore:" ခုတွေ့ရှိ",
     postCountFmt:"တင်သွင်းမှုအရေအတွက်：{n} ခု",suggestionCountFmt:"အကြံပြုချက်：{n} ခု（လက်ခံ：{a} ခု）",dutyTodayFmt:"ယနေ့တာဝန်ခံ：{name}",heatStatusFmt:"{tempLabel}：{temp}℃ / WBGT：{wbgt}℃ {lv}"}
 };
 
@@ -687,10 +742,12 @@ function loadData(){
   try{const s=localStorage.getItem('tekken_v3');return s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT));}
   catch(e){return JSON.parse(JSON.stringify(DEFAULT));}
 }
-function saveData(){
+function saveData(opts){
   localStorage.setItem('tekken_v3',JSON.stringify(appData));
+  if(opts&&opts.local) return; // 天気・朝礼担当・期限アラートなど「各端末で自動計算される値」は共有DBへ書き込まない
   pushToCloud();
 }
+function saveLocal(){saveData({local:true});}
 
 /* =====================================================
    CLOUD SYNC（Supabase） — 複数端末・複数ブラウザでデータを共有 + ログイン機能
@@ -767,6 +824,10 @@ let cloudEnabled=false;
 let cloudSyncTimer=null;
 let isApplyingRemoteData=false;
 let lastSyncedJSON=null;
+let cloudLoaded=false;      // クラウドの最新データを読み込むまでは書き込まない
+let cloudLoadRetry=0;
+let realtimeChannel=null;
+let weatherTimer=null;
 let currentOpenSectionId=null;
 
 if(window.supabase&&SUPABASE_URL&&SUPABASE_ANON_KEY){
@@ -794,18 +855,39 @@ async function loadFromCloud(){
       appData=data.data;
       localStorage.setItem('tekken_v3',JSON.stringify(appData));
       renderCards();renderNotices();
+      recomputeDerived();
       isApplyingRemoteData=false;
       lastSyncedJSON=JSON.stringify(appData);
+      cloudLoaded=true;
       setCloudStatus('☁️ クラウド同期：有効');
     }else{
       // クラウド側にまだ何もない場合は、今のローカルデータを初期データとしてアップロード
+      cloudLoaded=true;
       await pushToCloudNow();
       setCloudStatus('☁️ クラウド同期：有効（初回アップロード）');
     }
   }catch(e){
     console.error('クラウドからの読込に失敗しました',e);
-    setCloudStatus(`⚠️ クラウド接続に失敗：${(e&&e.message)||e}`);
+    setCloudStatus(`⚠️ クラウド接続に失敗：${(e&&e.message)||e}（自動で再接続します）`);
+    // 混雑時でも一斉に再接続しないよう、待ち時間を延ばしながらランダムにずらして再試行
+    cloudLoadRetry++;
+    if(cloudLoadRetry<=6){
+      setTimeout(()=>loadFromCloud().then(()=>{ if(cloudLoaded) subscribeCloudRealtime(); }),
+        Math.min(60000,3000*cloudLoadRetry*cloudLoadRetry)+Math.random()*3000);
+    }
   }
+}
+
+/* 天気・朝礼担当・期限アラートなど、各端末で計算する値を最新データに合わせて再計算（クラウドには書き込まない） */
+function recomputeDerived(){
+  try{
+    if(wxData){
+      updateHeatCard(wxData.temp,wxData.wbgt,wxData.lv);
+      updateHeatSection(wxData.temp,wxData.hum,wxData.wbgt,wxData.lv,WX_CODES[wxData.code]||'—');
+    }
+    autoAlerts();           // 内部で朝礼担当も更新
+    refreshDynamicStatuses();
+  }catch(e){console.error(e);}
 }
 
 async function pushToCloudNow(){
@@ -823,17 +905,17 @@ async function pushToCloudNow(){
 }
 
 function pushToCloud(){
-  if(!cloudEnabled||isApplyingRemoteData) return;
+  if(!cloudEnabled||isApplyingRemoteData||!cloudLoaded) return;
   clearTimeout(cloudSyncTimer);
-  cloudSyncTimer=setTimeout(pushToCloudNow,800);
+  cloudSyncTimer=setTimeout(pushToCloudNow,1500);
 }
 
 let pendingRemoteData=null;
 let realtimeApplyTimer=null;
 
 function subscribeCloudRealtime(){
-  if(!cloudEnabled) return;
-  sbClient.channel('portal_data_changes')
+  if(!cloudEnabled||realtimeChannel) return;
+  realtimeChannel=sbClient.channel('portal_data_changes')
     .on('postgres_changes',{event:'*',schema:'public',table:SUPABASE_TABLE,filter:`id=eq.${SUPABASE_ROW_ID}`},payload=>{
       if(!payload.new||!payload.new.data) return;
       const incomingJSON=JSON.stringify(payload.new.data);
@@ -854,6 +936,7 @@ function applyPendingRemoteData(){
   pendingRemoteData=null;
   localStorage.setItem('tekken_v3',JSON.stringify(appData));
   renderCards();renderNotices();
+  recomputeDerived();
   const secModal=document.getElementById('section-modal');
   if(secModal&&secModal.classList.contains('active')&&currentOpenSectionId){
     openSection(currentOpenSectionId);
@@ -1038,6 +1121,7 @@ async function fetchWeather(){
     autoAlerts();
     // 気象警報・注意報を取得（非同期・失敗しても天気表示には影響しない）
     fetchWarnings();
+    renderTopSummary();
   }catch(e){
     document.getElementById('wx-update').textContent=L.wxFetchFail;
   }
@@ -1070,10 +1154,11 @@ async function fetchWarnings(){
     const sec=appData.sections['heat'];
     if(sec&&sec.rows&&sec.rows[2]){
       sec.rows[2][1]=jmaWarnings.length?`${jmaWarnings.join('、')}（前橋地方気象台発表）`:'現在、発表されている警報・注意報はありません（前橋地方気象台）';
-      saveData();
+      saveLocal();
     }
     // お知らせに反映
     autoAlerts();
+    renderTopSummary();
   }catch(e){
     el.textContent=(I18N[currentLang]||I18N.ja).wxWarningFail;
   }
@@ -1085,7 +1170,7 @@ function updateHeatCard(temp,wbgt,lv){
   const L=I18N[currentLang]||I18N.ja;
   card.status=fmtStr(L.heatStatusFmt,{tempLabel:L.wxTemp,temp,wbgt,lv:wbgtLabel(lv,currentLang)});
   card.statusColor=wbgt>=31?'danger':wbgt>=28?'warn':'ok';
-  saveData();renderCards();
+  saveLocal();renderCards();
 }
 
 function updateHeatSection(temp,hum,wbgt,lv,wxStr){
@@ -1093,7 +1178,7 @@ function updateHeatSection(temp,hum,wbgt,lv,wxStr){
   if(!sec) return;
   sec.rows[0][1]=`${temp}℃ （${wxStr}）`;
   sec.rows[1][1]=`${wbgt}℃ ${lv.label}\n（25未満:安全 / 25-28:注意 / 28-31:警戒 / 31以上:危険）`;
-  saveData();
+  saveLocal();
 }
 
 /* =====================================================
@@ -1133,7 +1218,7 @@ function autoAlerts(){
   // 既存の自動アラート行を消して再追加
   appData.notices=appData.notices.filter(n=>!n.startsWith('🔴')&&!n.startsWith('🟠')&&!n.startsWith('🌡️'));
   appData.notices=[...alerts,...appData.notices];
-  saveData();renderNotices();
+  saveLocal();renderNotices();
 
   // 朝礼担当を自動更新
   updateMorningDuty();
@@ -1174,14 +1259,15 @@ function updateMorningDuty(){
   // カードステータス更新
   const card=appData.cards.find(c=>c.id==='morning');
   const L=I18N[currentLang]||I18N.ja;
-  if(card){card.status=fmtStr(L.dutyTodayFmt,{name:duty});saveData();renderCards();}
+  if(card){card.status=fmtStr(L.dutyTodayFmt,{name:duty});saveLocal();renderCards();}
   // セクションデータ更新
   const sec=appData.sections['morning'];
   if(sec){
     if(sec.rows[0]) sec.rows[0][1]=duty;
     if(sec.rows[sec.rows.length-1]&&sec.rows[sec.rows.length-1][0]==='次回朝礼担当') sec.rows[sec.rows.length-1][1]=next;
-    saveData();
+    saveLocal();
   }
+  renderTopSummary();
 }
 
 /* ローテーション設定モーダル */
@@ -1252,6 +1338,7 @@ function setLang(lang){
   renderCards();renderNotices();
   refreshDynamicStatuses();
   if(wxData) refreshWeatherLangDisplay();
+  renderTopSummary();
 }
 
 // 動的に生成されるカードステータス（朝礼担当・投稿数・提案数）を現在の言語で再計算
@@ -1342,7 +1429,50 @@ function renderNotices(){
     span.addEventListener('blur',()=>{span.contentEditable='false';appData.notices[i]=span.textContent.trim();saveData();});
     ul.appendChild(li);
   });
+  renderTopSummary();
 }
+
+/* =====================================================
+   TOP SUMMARY（お知らせ件数・朝礼担当・WBGT・気象警報を常時表示）
+   ===================================================== */
+function renderTopSummary(){
+  const L=I18N[currentLang]||I18N.ja;
+  const noticeLabelEl=document.getElementById('ts-notice-label');
+  if(noticeLabelEl) noticeLabelEl.textContent=L.tsNoticeLabel;
+  const noticeValEl=document.getElementById('ts-notice-val');
+  if(noticeValEl) noticeValEl.textContent=fmtStr(L.tsNoticeVal,{n:appData.notices.length});
+
+  const dutyLabelEl=document.getElementById('ts-duty-label');
+  if(dutyLabelEl) dutyLabelEl.textContent=L.tsDutyLabel;
+  const dutyNameEl=document.getElementById('ts-duty-name');
+  if(dutyNameEl&&appData.rotation) dutyNameEl.textContent=getTodayDuty();
+
+  const warnLabelEl=document.getElementById('ts-warn-label');
+  if(warnLabelEl) warnLabelEl.textContent=L.tsWarnLabel;
+
+  const wbgtValEl=document.getElementById('ts-wbgt-val');
+  const wbgtItemEl=document.getElementById('ts-wbgt-item');
+  const warnValEl=document.getElementById('ts-warn-val');
+  const warnItemEl=document.getElementById('ts-warn-item');
+  if(wxData){
+    if(wbgtValEl) wbgtValEl.textContent=`${wxData.wbgt}℃ ${wbgtLabel(wxData.lv,currentLang)}`;
+    if(wbgtItemEl) wbgtItemEl.className='ts-item '+(wxData.wbgt>=28?'ts-warn':'ts-ok');
+  }else{
+    if(wbgtValEl) wbgtValEl.textContent=L.tsWaiting;
+  }
+  if(typeof jmaWarnings!=='undefined'){
+    if(jmaWarnings.length){
+      if(warnValEl) warnValEl.textContent=jmaWarnings.join('・');
+      if(warnItemEl) warnItemEl.className='ts-item ts-warn';
+    }else{
+      if(warnValEl) warnValEl.textContent=L.wxWarningNone;
+      if(warnItemEl) warnItemEl.className='ts-item ts-ok';
+    }
+  }else if(warnValEl){
+    warnValEl.textContent=L.tsWaiting;
+  }
+}
+
 function addNotice(){
   const inp=document.getElementById('new-notice-input');
   const v=inp.value.trim();if(!v) return;
@@ -1397,7 +1527,7 @@ function renderCards(){
       <div class="card-head"><span class="icon" style="background:${col.bg};color:${col.fg};">${card.icon}</span><h2>${escH(dTitle)}</h2></div>
       <div class="card-body"><ul>${dBullets.map(b=>`<li>${escH(b)}</li>`).join('')}</ul></div>
       <div class="card-foot">
-        <div class="card-status"><span class="dot dot-${card.statusColor}"></span>${escH(dStatus)}</div>
+        <div class="card-status"><span class="status-badge badge-${card.statusColor}"><span class="dot dot-${card.statusColor}"></span>${escH(dStatus)}</span></div>
         <button class="btn">${L.openBtn}</button>
       </div>`;
     grid.appendChild(div);
@@ -1446,6 +1576,61 @@ function filterPortal(query){
   document.querySelectorAll('#sidebar-nav .nav-item').forEach(el=>{
     el.style.display=(!q||el.dataset.searchText.includes(q))?'':'none';
   });
+  renderSearchResults(query);
+}
+
+/* =====================================================
+   横断検索（マニュアル・ヒヤリハット・掲示板・改善提案など
+   全セクションのデータ行・投稿を対象に検索しドロップダウン表示）
+   ===================================================== */
+function buildGlobalSearchIndex(){
+  const idx=[];
+  appData.cards.forEach((card,i)=>{
+    const col=CARD_COLOR_PALETTE[i%CARD_COLOR_PALETTE.length];
+    // 表形式セクション（行データ）
+    const sec=appData.sections[card.id];
+    if(sec&&sec.rows&&sec.rows.length){
+      sec.rows.forEach(row=>{
+        const text=row.map(cell=>String(cell||'').replace(/^[a-z]+:/,'')).join(' ／ ').trim();
+        if(text) idx.push({sectionId:card.id,icon:card.icon,col,title:card.title,snippet:text});
+      });
+    }
+    // 掲示板投稿
+    if(card.id==='board'&&appData.board&&appData.board.length){
+      appData.board.forEach(post=>{
+        idx.push({sectionId:'board',icon:card.icon,col,title:`${card.title}（${post.author}）`,snippet:post.text});
+      });
+    }
+  });
+  return idx;
+}
+function highlightMatch(text,q){
+  if(!q) return escH(text);
+  const i=text.toLowerCase().indexOf(q);
+  if(i<0) return escH(text);
+  return escH(text.slice(0,i))+'<mark>'+escH(text.slice(i,i+q.length))+'</mark>'+escH(text.slice(i+q.length));
+}
+function renderSearchResults(query){
+  const panel=document.getElementById('search-results');
+  if(!panel) return;
+  const L=I18N[currentLang]||I18N.ja;
+  const q=query.trim().toLowerCase();
+  if(!q){panel.classList.remove('show');panel.innerHTML='';return;}
+  const matches=buildGlobalSearchIndex().filter(it=>(it.title+' '+it.snippet).toLowerCase().includes(q)).slice(0,10);
+  if(!matches.length){
+    panel.innerHTML=`<div class="sr-empty">${escH(L.searchNoResults)}</div>`;
+  }else{
+    panel.innerHTML=`<div class="sr-header">${escH(L.searchResultsHeader)}（${matches.length}${escH(L.searchMore)}）</div>`+
+      matches.map(it=>`
+        <div class="sr-item" onmousedown="event.preventDefault();openSection('${it.sectionId}');document.getElementById('search-results').classList.remove('show');document.getElementById('global-search').blur();">
+          <span class="sr-ic" style="background:${it.col.bg};color:${it.col.fg};">${it.icon}</span>
+          <div class="sr-body">
+            <div class="sr-title">${escH(it.title)}</div>
+            <div class="sr-snippet">${highlightMatch(it.snippet,q)}</div>
+          </div>
+        </div>`).join('');
+  }
+  panel.classList.add('show');
 }
 
 /* =====================================================
@@ -1660,7 +1845,7 @@ function updateImproveCardStatus(){
   const adopted=sec.rows.filter(r=>(r[2]||'').startsWith('ok')).length;
   const card=appData.cards.find(c=>c.id==='improve');
   const L=I18N[currentLang]||I18N.ja;
-  if(card){card.status=fmtStr(L.suggestionCountFmt,{n:total,a:adopted});saveData();renderCards();}
+  if(card){card.status=fmtStr(L.suggestionCountFmt,{n:total,a:adopted});saveLocal();renderCards();}
 }
 
 function addTableRow(id){
@@ -1882,24 +2067,70 @@ function renderHoroscope(container){
   container.appendChild(wrap);
   const resultEl=wrap.querySelector('#horo-result');
   const selEl=wrap.querySelector('#horo-sign-sel');
-  wrap.querySelector('#horo-fetch-btn').onclick=()=>fetchHoroscope(selEl.value,resultEl);
-  // 前回選んだ星座があれば自動で表示
-  if(appData.horoscopeSign) fetchHoroscope(appData.horoscopeSign,resultEl);
+  wrap.querySelector('#horo-fetch-btn').onclick=()=>fetchHoroscope(selEl.value,resultEl,true);
+  // 前回選んだ星座があれば自動で表示（今日の分がキャッシュにあればそれを表示）
+  if(appData.horoscopeSign) fetchHoroscope(appData.horoscopeSign,resultEl,false);
 }
 
-async function fetchHoroscope(sign,resultEl){
+async function fetchHoroscope(sign,resultEl,forceRefresh){
   resultEl.textContent='🔮 占い中…';
   appData.horoscopeSign=sign;saveData();
+
+  // 同じ星座・同じ日付なら再取得せずキャッシュを表示（API制限対策・オフライン対応）
+  const now=new Date();
+  const dateKey=`${now.getFullYear()}-${p2(now.getMonth()+1)}-${p2(now.getDate())}`;
+  appData.horoscopeCache=appData.horoscopeCache||{};
+  const cacheKey=`${sign}_${dateKey}`;
+  const cached=appData.horoscopeCache[cacheKey];
+  if(cached&&!forceRefresh){
+    resultEl.textContent=cached.ja||cached.en;
+    return;
+  }
+
   try{
-    const res=await fetch(`https://freehoroscopeapi.com/api/v1/get-horoscope/daily?sign=${sign}`);
-    const json=await res.json();
-    const enText=json.data&&json.data.horoscope;
+    const json=await fetchJsonSmart(`https://freehoroscopeapi.com/api/v1/get-horoscope/daily?sign=${encodeURIComponent(sign)}`);
+    const enText=json&&json.data&&json.data.horoscope;
     if(!enText){resultEl.textContent='取得できませんでした。時間をおいて再度お試しください。';return;}
     resultEl.textContent='🌐 日本語に翻訳中…';
     const ja=await translateEnToJa(enText);
+    appData.horoscopeCache[cacheKey]={en:enText,ja,time:Date.now()};
+    // キャッシュは直近30件のみ保持
+    const keys=Object.keys(appData.horoscopeCache);
+    if(keys.length>30){
+      keys.sort((a,b)=>appData.horoscopeCache[a].time-appData.horoscopeCache[b].time);
+      delete appData.horoscopeCache[keys[0]];
+    }
+    saveData();
     resultEl.textContent=ja||enText;
   }catch(e){
-    resultEl.textContent='⚠️ 取得に失敗しました（ネットワークをご確認ください）。';
+    const msg=(e&&e.message)?e.message:'ネットワークエラー';
+    resultEl.textContent=`⚠️ 取得に失敗しました（${msg}）。時間をおいて再度お試しください。`;
+  }
+}
+
+/* 直接アクセスに失敗した場合は無料CORSプロキシ経由で再試行するfetch（占い等の外部無料APIはCORS未対応の場合があるため） */
+async function fetchJsonSmart(url,timeoutMs){
+  timeoutMs=timeoutMs||10000;
+  const tryOnce=async(u)=>{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try{
+      const res=await fetch(u,{signal:controller.signal});
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }finally{
+      clearTimeout(timer);
+    }
+  };
+  try{
+    return await tryOnce(url);
+  }catch(e1){
+    try{
+      const proxied=`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+      return await tryOnce(proxied);
+    }catch(e2){
+      throw e1; // 元のエラーメッセージの方が分かりやすいので優先
+    }
   }
 }
 
@@ -1909,9 +2140,8 @@ async function translateEnToJa(text){
   for(const chunk of chunks){
     try{
       const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|ja`;
-      const res=await fetch(url);
-      const json=await res.json();
-      results.push(json.responseStatus===200?json.responseData.translatedText:chunk);
+      const json=await fetchJsonSmart(url);
+      results.push(json&&json.responseStatus===200?json.responseData.translatedText:chunk);
     }catch(e){
       results.push(chunk);
     }
@@ -1922,13 +2152,32 @@ async function translateEnToJa(text){
 /* =====================================================
    IMAGES
    ===================================================== */
-function handleFiles(id,files){
+const MAX_ATTACH_MB=10;
+async function uploadSectionFile(file){
+  if(cloudEnabled&&sbClient){
+    const isPdf=file.type==='application/pdf';
+    const body=isPdf?file:await compressImageToBlob(file,1600,0.75);
+    const fileName=`section_${Date.now()}_${Math.floor(Math.random()*100000)}.${isPdf?'pdf':'jpg'}`;
+    const{error}=await sbClient.storage.from(SUPABASE_IMAGE_BUCKET).upload(fileName,body,{contentType:isPdf?'application/pdf':'image/jpeg'});
+    if(error) throw error;
+    return sbClient.storage.from(SUPABASE_IMAGE_BUCKET).getPublicUrl(fileName).data.publicUrl;
+  }
+  return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});
+}
+async function handleFiles(id,files){
   const sec=appData.sections[id];if(!sec.images) sec.images=[];
-  Array.from(files).forEach(file=>{
-    const reader=new FileReader();
-    reader.onload=e=>{sec.images.push({name:file.name,data:e.target.result,type:file.type});saveData();renderImages(id);};
-    reader.readAsDataURL(file);
-  });
+  for(const file of Array.from(files)){
+    if(file.size>MAX_ATTACH_MB*1024*1024){alert(`${file.name} は${MAX_ATTACH_MB}MBを超えているため追加できません`);continue;}
+    try{
+      // 画像・PDFはデータベースの行に直接埋め込まず、Storageに保存してURLだけを記録する（同時アクセス時の負荷対策）
+      const url=await uploadSectionFile(file);
+      sec.images.push({name:file.name,data:url,type:file.type});
+      saveData();renderImages(id);
+    }catch(err){
+      console.error('添付ファイルのアップロードに失敗',err);
+      alert(`${file.name} のアップロードに失敗しました`);
+    }
+  }
 }
 function renderImages(id){
   const sec=appData.sections[id];
@@ -2007,11 +2256,13 @@ function startApp(){
   appStarted=true;
   renderNotices();
   renderCards();
-  fetchWeather();
-  setInterval(fetchWeather,60*60*1000); // 1時間ごとに自動更新
   if(cloudEnabled){
-    loadFromCloud().then(()=>{ subscribeCloudRealtime(); });
+    // 全員が同時に開いても一斉アクセスにならないよう、0〜2秒ランダムにずらす
+    setTimeout(()=>loadFromCloud().then(()=>{ if(cloudLoaded) subscribeCloudRealtime(); }),Math.random()*2000);
   }
+  setTimeout(fetchWeather,Math.random()*5000); // 天気APIも端末ごとにずらして取得
+  clearInterval(weatherTimer);
+  weatherTimer=setInterval(fetchWeather,60*60*1000); // 1時間ごとに自動更新
   setTimeout(()=>{updateMorningDuty();autoAlerts();},1000);
 }
 
@@ -2033,7 +2284,9 @@ async function initAuthGate(){
       hideLoginGate(session.user.email);
       startApp();
     }else if(event==='SIGNED_OUT'){
-      appStarted=false;
+      appStarted=false;cloudLoaded=false;cloudLoadRetry=0;
+      clearInterval(weatherTimer);
+      if(realtimeChannel){sbClient.removeChannel(realtimeChannel);realtimeChannel=null;}
       showLoginGate();
     }
   });

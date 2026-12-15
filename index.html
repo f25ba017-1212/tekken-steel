@@ -420,7 +420,7 @@ footer{text-align:center;padding:16px;font-size:11px;color:var(--text-sub);borde
       <div class="grid" id="card-grid"></div>
     </div>
 
-    <footer>© 2025 鐵建株式会社　現場ポータルシステム — 安全第一</footer>
+    <footer>© 2026 鐵建株式会社　現場ポータルシステム — 安全第一</footer>
   </div>
 </div>
 
@@ -559,54 +559,51 @@ const DEFAULT = {
     "校正・資格の期限は自動チェックされます。"
   ],
   cards:[
-    {id:"hiyari",icon:"⚠️",title:"ヒヤリハット & 安全掲示板",bullets:["危険箇所・修正要求の共有","写真付き投稿・改善記録","過去事例の検索・閲覧"],status:"今月の投稿：3件 ／ 対応中：1件",statusColor:"warn"},
-    {id:"manual",icon:"📹",title:"作業マニュアル",bullets:["工具・機械の動画マニュアル","PDF手順書の閲覧・ダウンロード","最新改訂版を常時公開"],status:"公開中：12件",statusColor:"ok"},
+    {id:"hiyari",icon:"⚠️",title:"ヒヤリハット & 安全掲示板",bullets:["危険箇所・修正要求の共有","写真付き投稿・改善記録","過去事例の検索・閲覧"],status:"投稿：0件 ／ 対応中：0件",statusColor:"warn"},
+    {id:"manual",icon:"📹",title:"作業マニュアル",bullets:["工具・機械の動画マニュアル","PDF手順書の閲覧・ダウンロード","最新改訂版を常時公開"],status:"公開中：5件",statusColor:"ok"},
     {id:"calibration",icon:"📅",title:"校正スケジュール管理",bullets:["検査器具・測定機器の校正期限","期限切れアラート自動表示","校正履歴の記録"],status:"自動チェック中",statusColor:"ok"},
-    {id:"defect",icon:"🛠️",title:"製造ミス共有",bullets:["製造不良・溶接ミスの記録","原因・対策・再発防止策","不良写真の登録・共有"],status:"今月の記録：5件",statusColor:"warn"},
+    {id:"defect",icon:"🛠️",title:"製造ミス共有",bullets:["製造不良・溶接ミスの記録","原因・対策・再発防止策","不良写真の登録・共有"],status:"記録：0件",statusColor:"warn"},
     {id:"morning",icon:"👷",title:"朝礼",bullets:["本日の作業予定・配置確認","安全目標・危険ポイント確認","朝礼担当ローテーション自動計算"],status:"本日担当：自動計算中",statusColor:"ok"},
     {id:"heat",icon:"🌡️",title:"熱中症チェック",bullets:["気温・WBGT自動取得（Open-Meteo）","体調確認チェックシート","水分補給の記録"],status:"気象データ取得中",statusColor:"ok"},
     {id:"license",icon:"📋",title:"資格管理",bullets:["玉掛け・クレーン・溶接資格","更新期限自動アラート","資格証コピーの保管"],status:"自動チェック中",statusColor:"ok"},
-    {id:"tool",icon:"🔧",title:"工具貸出管理",bullets:["工具の使用者・場所の確認","返却状況のリアルタイム管理","紛失・不具合の報告"],status:"貸出中：4点",statusColor:"warn"},
-    {id:"board",icon:"📣",title:"みんなの掲示板（Good & Thanks）",bullets:["良かったこと・助けてもらった話を投稿","写真付きで気軽にシェア","😊🙏👏でリアクションできる"],status:"投稿数：2件",statusColor:"ok"},
-    {id:"improve",icon:"💡",title:"改善提案箱",bullets:["「もっとこうしたら良くなる」を匿名で投稿","状態は検討中→採用／見送りで管理","採用された提案は現場に反映"],status:"提案数：2件（採用：1件）",statusColor:"ok"},
+    {id:"tool",icon:"🔧",title:"工具貸出管理",bullets:["工具の使用者・場所の確認","返却状況のリアルタイム管理","紛失・不具合の報告"],status:"貸出中：0点",statusColor:"warn"},
+    {id:"board",icon:"📣",title:"みんなの掲示板（Good & Thanks）",bullets:["良かったこと・助けてもらった話を投稿","写真付きで気軽にシェア","😊🙏👏でリアクションできる"],status:"投稿数：0件",statusColor:"ok"},
+    {id:"improve",icon:"💡",title:"改善提案箱",bullets:["「もっとこうしたら良くなる」を匿名で投稿","状態は検討中→採用／見送りで管理","採用された提案は現場に反映"],status:"提案数：0件（採用：0件）",statusColor:"ok"},
     {id:"horoscope",icon:"🔮",title:"今日の占い",bullets:["星座を選んで今日の運勢をチェック","無料占いAPIを日本語に自動翻訳","気分転換にどうぞ"],status:"気分転換に一言占い",statusColor:"ok"}
   ],
   sections:{
-    hiyari:{desc:"現場で気づいた危険箇所・ヒヤリとした体験を記録・共有します。小さな気づきが大きな事故を防ぎます。",cols:["日付","場所","内容","状態"],colTypes:["date","text","textarea","badge"],rows:[["2025/07/08","第一工場 通路","スリングベルトが床に放置されており、つまずきそうになった","ok:対応済"],["2025/07/05","溶接エリア","換気扇の停止を気づかず溶接を開始、煙充満","warn:対応中"]],images:[]},
-    manual:{desc:"工具・機械の正しい使い方を動画と手順書で確認できます。作業前に必ず確認してください。",cols:["マニュアル名","種別","更新日","リンク"],colTypes:["text","text","date","text"],rows:[["グラインダー安全作業手順","📄 PDF","2025/06/01",""],["溶接機セッティング手順（TIG）","🎬 動画","2025/05/20",""],["クレーン玉掛け作業手順","📄 PDF","2025/04/15",""]],images:[]},
-    calibration:{desc:"検査器具・測定機器の校正期限を管理します。赤表示の器具は使用を停止し、速やかに校正を実施してください。",cols:["器具名","最終校正日","次回期限","状態"],colTypes:["text","date","date","badge"],rows:[["超音波厚み計 UT-01","2024/07/10","2025/07/10","danger:期限切れ"],["デジタルノギス DN-03","2025/05/01","2025/08/01","warn:30日以内"],["トルクレンチ TW-200","2025/06/01","2025/09/01","warn:30日以内"],["マイクロメーター MM-02","2025/03/15","2026/03/15","ok:正常"]],images:[]},
-    defect:{desc:"製造・溶接ミスを記録し、原因と対策を全員で共有します。再発防止のための情報として活用してください。",cols:["日付","不良内容","原因","対策"],colTypes:["date","textarea","textarea","textarea"],rows:[["2025/07/03","溶接ビード不整（アンダーカット）","電流値の設定ミス","作業前の電流確認チェックを必須化"],["2025/06/25","穴位置ズレ（±3mm超）","図面の旧版を使用","図面は最新版のみ使用・旧版を回収"]],images:[]},
+    hiyari:{desc:"現場で気づいた危険箇所・ヒヤリとした体験を記録・共有します。小さな気づきが大きな事故を防ぎます。",cols:["日付","場所","内容","状態"],colTypes:["date","text","textarea","badge"],rows:[],images:[]},
+    manual:{desc:"工具・機械の正しい使い方を動画と手順書で確認できます。作業前に必ず確認してください。",cols:["マニュアル名","種別","更新日","リンク"],colTypes:["text","text","date","text"],rows:[["安全作業の基本（保護具・整理整頓）","📄 PDF","2026/12/16","manuals/safety-basics.pdf"],["グラインダー安全作業の注意点","📄 PDF","2026/12/16","manuals/grinder-safety.pdf"],["玉掛け作業の基本手順","📄 PDF","2026/12/16","manuals/slinging-basics.pdf"],["溶接作業の安全チェックリスト","📄 PDF","2026/12/16","manuals/welding-safety.pdf"],["熱中症予防の基本と応急処置","📄 PDF","2026/12/16","manuals/heatstroke-prevention.pdf"]],images:[]},
+    calibration:{desc:"検査器具・測定機器の校正期限を管理します。赤表示の器具は使用を停止し、速やかに校正を実施してください。",cols:["器具名","最終校正日","次回期限","状態"],colTypes:["text","date","date","badge"],rows:[],images:[]},
+    defect:{desc:"製造・溶接ミスを記録し、原因と対策を全員で共有します。再発防止のための情報として活用してください。",cols:["日付","不良内容","原因","対策"],colTypes:["date","textarea","textarea","textarea"],rows:[],images:[]},
     morning:{desc:"本日の作業内容・安全目標・朝礼担当を確認します。担当はローテーションに基づき自動計算されます。",cols:["項目","内容"],colTypes:["text","textarea"],rows:[["朝礼担当","（自動計算）"],["安全目標（本日）","「急がず・焦らず・確認してから」熱中症・落下物に注意"],["本日の作業予定","第一工場：H鋼柱 溶接仕上げ\n第二工場：ブラケット穴あけ・バリ取り"],["危険ポイント","午後のクレーン点検中は立入禁止エリアに注意"],["次回朝礼担当","（自動計算）"]],images:[]},
     heat:{desc:"気温・湿度・WBGTはOpen-Meteo APIで、気象警報・注意報は気象庁APIで自動取得します。体調チェックも記録してください。",cols:["項目","内容"],colTypes:["text","textarea"],rows:[["本日の最高気温","API自動取得"],["WBGT（暑さ指数）","API自動計算\n（25未満:安全 / 25-28:注意 / 28-31:警戒 / 31以上:危険）"],["気象警報・注意報（気象庁）","API自動取得"],["水分補給の目安","作業中は20〜30分に1回（コップ1杯約200ml）"],["体調チェック（本日）","全員異常なし"]],images:[]},
-    license:{desc:"社員の保有資格と更新期限を管理します。期限が近い資格（60日以内）は自動でお知らせ欄に表示されます。有効期限は「無期限」も入力可能なため文字入力欄です。",cols:["氏名","資格名","取得日","有効期限","状態"],colTypes:["text","text","date","text","badge"],rows:[["山田 一郎","玉掛け技能講習","2019/04/10","（無期限）","ok:有効"],["鈴木 健二","溶接技能者（JIS WES）","2023/06/01","2025/08/15","warn:60日以内"],["佐藤 誠","フォークリフト運転技能","2022/10/20","2025/09/01","warn:60日以内"],["田中 太郎","クレーン運転士（5t未満）","2021/03/15","（無期限）","ok:有効"]],images:[]},
-    tool:{desc:"工具の貸出・返却状況を記録します。使用後は必ず当日中に返却してください。",cols:["工具名","使用者","貸出日","返却予定","状態"],colTypes:["text","text","date","date","badge"],rows:[["トルクレンチ 200Nm","山田 一郎","2025/07/07","2025/07/08","ok:使用中"],["グラインダー #2","鈴木 健二","2025/07/08","2025/07/08","ok:使用中"],["デジタル水平器","佐藤 誠","2025/07/01","2025/07/03","danger:未返却（超過）"]],images:[]},
+    license:{desc:"社員の保有資格と更新期限を管理します。期限が近い資格（60日以内）は自動でお知らせ欄に表示されます。有効期限は「無期限」も入力可能なため文字入力欄です。",cols:["氏名","資格名","取得日","有効期限","状態"],colTypes:["text","text","date","text","badge"],rows:[],images:[]},
+    tool:{desc:"工具の貸出・返却状況を記録します。使用後は必ず当日中に返却してください。",cols:["工具名","使用者","貸出日","返却予定","状態"],colTypes:["text","text","date","date","badge"],rows:[],images:[]},
     board:{desc:"良かったこと・助けてもらったことを自由に投稿してください。投稿には😊🙏👏でリアクションできます。"},
     horoscope:{desc:"星座を選ぶと、無料の占いAPI（Free Horoscope API）から本日の運勢を取得し、日本語に自動翻訳して表示します。気分転換にどうぞ。"},
-    improve:{desc:"「もっとこうしたら現場が良くなる」というアイデアを匿名で投稿できます。氏名の入力欄はありません。会社で検討のうえ、状態を更新します。採用された提案は現場に反映されます。",cols:["提出日","改善提案の内容","状態","会社からのコメント"],colTypes:["date","textarea","badge","textarea"],rows:[["2025/06/20","溶接エリアの換気扇に「使用中」の札を掛けて、消し忘れに気づきやすくしてほしい","ok:採用","2025/06/25より導入。危険予知の観点からも有効なため即採用としました。"],["2025/06/28","工具置き場に写真付きの定位置表示（写真管理板）を設置してほしい","warn:検討中","来月の安全会議で予算含め検討します。"]],images:[]}
+    improve:{desc:"「もっとこうしたら現場が良くなる」というアイデアを匿名で投稿できます。氏名の入力欄はありません。会社で検討のうえ、状態を更新します。採用された提案は現場に反映されます。",cols:["提出日","改善提案の内容","状態","会社からのコメント"],colTypes:["date","textarea","badge","textarea"],rows:[],images:[]}
   },
-  rotation:{members:["山田 一郎","鈴木 健二","佐藤 誠","田中 太郎"],startDate:"2025/07/07"},
-  board:[
-    {id:"seed1",author:"鈴木 健二",text:"クレーンの玉掛け、佐藤さんに手伝ってもらって助かりました！おかげで時間内に終わりました。",image:null,time:"2026/07/01 16:20",reactions:{smile:2,thanks:3,nice:1}},
-    {id:"seed2",author:"田中 太郎",text:"新しく入った後輩が積極的に清掃してくれて助かりました。見習いたいです。",image:null,time:"2026/07/02 08:05",reactions:{smile:4,thanks:0,nice:2}}
-  ]
+  rotation:{members:["山田 一郎","鈴木 健二","佐藤 誠","田中 太郎"],startDate:"2026/01/05"},
+  board:[]
 };
 
 /* =====================================================
    I18N ラベル（UI文字列）
    ===================================================== */
 const I18N = {
-  ja:{noticeTitle:"📢 本日のお知らせ",menuLabel:"各種機能メニュー",openBtn:"開く",editBtn:"✏️ 編集",editMode:"✏️ 編集",editEnd:"✅ 編集終了",langBtn:"🌐 言語",transBtn:"✍️ 翻訳",saveBtn:"💾 保存",addRow:"＋ 行を追加",addNotice:"＋ 追加",wxLocation:"現在地",wxTemp:"気温",wxHum:"湿度",wxWeather:"天気",wxWbgt:"WBGT目安",wxRefresh:"↻ 更新",footer:"© 2025 鐵建株式会社　現場ポータルシステム — 安全第一",
+  ja:{noticeTitle:"📢 本日のお知らせ",menuLabel:"各種機能メニュー",openBtn:"開く",editBtn:"✏️ 編集",editMode:"✏️ 編集",editEnd:"✅ 編集終了",langBtn:"🌐 言語",transBtn:"✍️ 翻訳",saveBtn:"💾 保存",addRow:"＋ 行を追加",addNotice:"＋ 追加",wxLocation:"現在地",wxTemp:"気温",wxHum:"湿度",wxWeather:"天気",wxWbgt:"WBGT目安",wxRefresh:"↻ 更新",footer:"© {year} 鐵建株式会社　現場ポータルシステム — 安全第一",
     siteTitle:"鐵建 現場ポータル",searchPlaceholder:"メニュー・マニュアル・ヒヤリハットなどを検索…",userLabel:"👤 管理者",cloudLocalOnly:"💻 ローカル保存のみ（クラウド未設定）",logoutBtn:"🔓 ログアウト",reorderBtn:"📐 並び替え",menuFolderTitle:"📁 機能メニュー",loadingText:"読み込み中…",emptyMenuText:"メニューがありません",noticeAddPlaceholder:"新しいお知らせを入力…",langBarLabel:"表示言語：",wxWarnLabel:"🚨 気象警報",fetchingText:"取得中…",wxUpdatePrefix:"最終更新: ",wxFetchFail:"取得失敗（ネットワーク確認）",wxWarningNone:"発表なし",wxWarningFail:"取得失敗",tsNoticeLabel:"お知らせ",tsNoticeVal:"本日 {n}件",tsDutyLabel:"本日の朝礼担当",tsWarnLabel:"気象警報",tsWaiting:"取得中…",searchResultsHeader:"検索結果",searchNoResults:"一致する項目がありません",searchMore:"件 一致",
-    postCountFmt:"投稿数：{n}件",suggestionCountFmt:"提案数：{n}件（採用：{a}件）",dutyTodayFmt:"本日担当：{name}",heatStatusFmt:"{tempLabel}:{temp}℃ / WBGT:{wbgt}℃ {lv}",hiyariCountFmt:"投稿：{n}件 ／ 対応中：{w}件"},
-  vi:{noticeTitle:"📢 Thông báo hôm nay",menuLabel:"Menu chức năng",openBtn:"Mở",editBtn:"✏️ Sửa",editMode:"✏️ Chỉnh sửa",editEnd:"✅ Kết thúc",langBtn:"🌐 Ngôn ngữ",transBtn:"✍️ Dịch",saveBtn:"💾 Lưu",addRow:"＋ Thêm hàng",addNotice:"＋ Thêm",wxLocation:"Vị trí",wxTemp:"Nhiệt độ",wxHum:"Độ ẩm",wxWeather:"Thời tiết",wxWbgt:"Chỉ số WBGT",wxRefresh:"↻ Làm mới",footer:"© 2025 Tekken Corporation — An toàn trên hết",
+    postCountFmt:"投稿数：{n}件",suggestionCountFmt:"提案数：{n}件（採用：{a}件）",dutyTodayFmt:"本日担当：{name}",heatStatusFmt:"{tempLabel}:{temp}℃ / WBGT:{wbgt}℃ {lv}",hiyariCountFmt:"投稿：{n}件 ／ 対応中：{w}件",manualCountFmt:"公開中：{n}件",defectCountFmt:"記録：{n}件",toolCountFmt:"貸出中：{n}点"},
+  vi:{noticeTitle:"📢 Thông báo hôm nay",menuLabel:"Menu chức năng",openBtn:"Mở",editBtn:"✏️ Sửa",editMode:"✏️ Chỉnh sửa",editEnd:"✅ Kết thúc",langBtn:"🌐 Ngôn ngữ",transBtn:"✍️ Dịch",saveBtn:"💾 Lưu",addRow:"＋ Thêm hàng",addNotice:"＋ Thêm",wxLocation:"Vị trí",wxTemp:"Nhiệt độ",wxHum:"Độ ẩm",wxWeather:"Thời tiết",wxWbgt:"Chỉ số WBGT",wxRefresh:"↻ Làm mới",footer:"© {year} Tekken Corporation — An toàn trên hết",
     siteTitle:"Cổng thông tin công trường Tekken",searchPlaceholder:"Tìm menu, hướng dẫn, báo cáo…",userLabel:"👤 Quản trị viên",cloudLocalOnly:"💻 Chỉ lưu cục bộ (chưa thiết lập đám mây)",logoutBtn:"🔓 Đăng xuất",reorderBtn:"📐 Sắp xếp lại",menuFolderTitle:"📁 Menu chức năng",loadingText:"Đang tải…",emptyMenuText:"Không có menu",noticeAddPlaceholder:"Nhập thông báo mới…",langBarLabel:"Ngôn ngữ hiển thị:",wxWarnLabel:"🚨 Cảnh báo thời tiết",fetchingText:"Đang lấy dữ liệu…",wxUpdatePrefix:"Cập nhật lần cuối: ",wxFetchFail:"Lấy dữ liệu thất bại (kiểm tra mạng)",wxWarningNone:"Không có cảnh báo",wxWarningFail:"Lấy dữ liệu thất bại",tsNoticeLabel:"Thông báo",tsNoticeVal:"Hôm nay {n}",tsDutyLabel:"Người phụ trách họp sáng hôm nay",tsWarnLabel:"Cảnh báo thời tiết",tsWaiting:"Đang lấy dữ liệu…",searchResultsHeader:"Kết quả tìm kiếm",searchNoResults:"Không có kết quả phù hợp",searchMore:" kết quả",
-    postCountFmt:"Số bài đăng: {n}",suggestionCountFmt:"Số đề xuất: {n} (đã áp dụng: {a})",dutyTodayFmt:"Người phụ trách hôm nay: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}",hiyariCountFmt:"Số bài: {n} / Đang xử lý: {w}"},
-  pt:{noticeTitle:"📢 Avisos de hoje",menuLabel:"Menu de funções",openBtn:"Abrir",editBtn:"✏️ Editar",editMode:"✏️ Editar",editEnd:"✅ Concluir",langBtn:"🌐 Idioma",transBtn:"✍️ Traduzir",saveBtn:"💾 Salvar",addRow:"＋ Adicionar linha",addNotice:"＋ Adicionar",wxLocation:"Local",wxTemp:"Temperatura",wxHum:"Umidade",wxWeather:"Clima",wxWbgt:"Índice WBGT",wxRefresh:"↻ Atualizar",footer:"© 2025 Tekken Corporation — Segurança em primeiro lugar",
+    postCountFmt:"Số bài đăng: {n}",suggestionCountFmt:"Số đề xuất: {n} (đã áp dụng: {a})",dutyTodayFmt:"Người phụ trách hôm nay: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}",hiyariCountFmt:"Số bài: {n} / Đang xử lý: {w}",manualCountFmt:"Đang công khai: {n} mục",defectCountFmt:"Số bản ghi: {n}",toolCountFmt:"Đang cho mượn: {n}"},
+  pt:{noticeTitle:"📢 Avisos de hoje",menuLabel:"Menu de funções",openBtn:"Abrir",editBtn:"✏️ Editar",editMode:"✏️ Editar",editEnd:"✅ Concluir",langBtn:"🌐 Idioma",transBtn:"✍️ Traduzir",saveBtn:"💾 Salvar",addRow:"＋ Adicionar linha",addNotice:"＋ Adicionar",wxLocation:"Local",wxTemp:"Temperatura",wxHum:"Umidade",wxWeather:"Clima",wxWbgt:"Índice WBGT",wxRefresh:"↻ Atualizar",footer:"© {year} Tekken Corporation — Segurança em primeiro lugar",
     siteTitle:"Portal de Obra Tekken",searchPlaceholder:"Pesquisar menu, manuais, relatos…",userLabel:"👤 Administrador",cloudLocalOnly:"💻 Apenas armazenamento local (nuvem não configurada)",logoutBtn:"🔓 Sair",reorderBtn:"📐 Reordenar",menuFolderTitle:"📁 Menu de funções",loadingText:"Carregando…",emptyMenuText:"Nenhum menu disponível",noticeAddPlaceholder:"Digite um novo aviso…",langBarLabel:"Idioma de exibição:",wxWarnLabel:"🚨 Alerta meteorológico",fetchingText:"Obtendo…",wxUpdatePrefix:"Última atualização: ",wxFetchFail:"Falha ao obter dados (verifique a rede)",wxWarningNone:"Nenhum alerta",wxWarningFail:"Falha ao obter",tsNoticeLabel:"Avisos",tsNoticeVal:"Hoje {n}",tsDutyLabel:"Responsável da reunião de hoje",tsWarnLabel:"Alerta meteorológico",tsWaiting:"Obtendo…",searchResultsHeader:"Resultados da busca",searchNoResults:"Nenhum resultado encontrado",searchMore:" resultados",
-    postCountFmt:"Publicações: {n}",suggestionCountFmt:"Sugestões: {n} (adotadas: {a})",dutyTodayFmt:"Responsável de hoje: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}",hiyariCountFmt:"Registros: {n} / Em andamento: {w}"},
-  my:{noticeTitle:"📢 ယနေ့သတိပေးချက်",menuLabel:"လုပ်ငန်းစဉ်မီနူး",openBtn:"ဖွင့်ရန်",editBtn:"✏️ တည်းဖြတ်",editMode:"✏️ တည်းဖြတ်",editEnd:"✅ ပြီးဆုံး",langBtn:"🌐 ဘာသာစကား",transBtn:"✍️ ဘာသာပြန်",saveBtn:"💾 သိမ်းဆည်း",addRow:"＋ တန်းထပ်ထည့်",addNotice:"＋ ထည့်သည်",wxLocation:"တည်နေရာ",wxTemp:"အပူချိန်",wxHum:"စိုထိုင်းဆ",wxWeather:"မိုးလေဝသ",wxWbgt:"WBGT ညွှန်းကိန်း",wxRefresh:"↻ ပြောင်းလဲ",footer:"© 2025 Tekken ကုမ္ပဏီ — ဘေးကင်းရေးကို ဦးစားပေးသည်",
+    postCountFmt:"Publicações: {n}",suggestionCountFmt:"Sugestões: {n} (adotadas: {a})",dutyTodayFmt:"Responsável de hoje: {name}",heatStatusFmt:"{tempLabel}: {temp}℃ / WBGT: {wbgt}℃ {lv}",hiyariCountFmt:"Registros: {n} / Em andamento: {w}",manualCountFmt:"Publicados: {n}",defectCountFmt:"Registros: {n}",toolCountFmt:"Emprestadas: {n}"},
+  my:{noticeTitle:"📢 ယနေ့သတိပေးချက်",menuLabel:"လုပ်ငန်းစဉ်မီနူး",openBtn:"ဖွင့်ရန်",editBtn:"✏️ တည်းဖြတ်",editMode:"✏️ တည်းဖြတ်",editEnd:"✅ ပြီးဆုံး",langBtn:"🌐 ဘာသာစကား",transBtn:"✍️ ဘာသာပြန်",saveBtn:"💾 သိမ်းဆည်း",addRow:"＋ တန်းထပ်ထည့်",addNotice:"＋ ထည့်သည်",wxLocation:"တည်နေရာ",wxTemp:"အပူချိန်",wxHum:"စိုထိုင်းဆ",wxWeather:"မိုးလေဝသ",wxWbgt:"WBGT ညွှန်းကိန်း",wxRefresh:"↻ ပြောင်းလဲ",footer:"© {year} Tekken ကုမ္ပဏီ — ဘေးကင်းရေးကို ဦးစားပေးသည်",
     siteTitle:"Tekken လုပ်ငန်းခွင် ပေါ်တယ်",searchPlaceholder:"မီနူး၊ လမ်းညွှန်၊ မှတ်တမ်းများ ရှာရန်…",userLabel:"👤 စီမံခန့်ခွဲသူ",cloudLocalOnly:"💻 စက်တွင်းသိမ်းဆည်းမှုသာ（cloud မသတ်မှတ်ရသေး）",logoutBtn:"🔓 ထွက်ရန်",reorderBtn:"📐 အစီအစဉ်ပြန်လည်စီစဉ်ရန်",menuFolderTitle:"📁 လုပ်ဆောင်ချက် မီနူး",loadingText:"ဖွင့်နေသည်…",emptyMenuText:"မီနူးမရှိပါ",noticeAddPlaceholder:"သတိပေးချက်အသစ် ရိုက်ထည့်ပါ…",langBarLabel:"ပြသရန်ဘာသာစကား：",wxWarnLabel:"🚨 မိုးလေဝသသတိပေးချက်",fetchingText:"ရယူနေသည်…",wxUpdatePrefix:"နောက်ဆုံးအပ်ဒိတ်： ",wxFetchFail:"ရယူမရပါ（ကွန်ရက်စစ်ဆေးပါ）",wxWarningNone:"ကြေညာချက်မရှိ",wxWarningFail:"ရယူမရပါ",tsNoticeLabel:"သတိပေးချက်",tsNoticeVal:"ယနေ့ {n} ခု",tsDutyLabel:"ယနေ့ နံနက်ခင်းစည်းဝေးတာဝန်ခံ",tsWarnLabel:"မိုးလေဝသသတိပေးချက်",tsWaiting:"ရယူနေသည်…",searchResultsHeader:"ရှာဖွေမှုရလဒ်",searchNoResults:"ကိုက်ညီသောအရာမရှိပါ",searchMore:" ခုတွေ့ရှိ",
-    postCountFmt:"တင်သွင်းမှုအရေအတွက်：{n} ခု",suggestionCountFmt:"အကြံပြုချက်：{n} ခု（လက်ခံ：{a} ခု）",dutyTodayFmt:"ယနေ့တာဝန်ခံ：{name}",heatStatusFmt:"{tempLabel}：{temp}℃ / WBGT：{wbgt}℃ {lv}",hiyariCountFmt:"တင်သွင်း：{n} ခု／ဆောင်ရွက်ဆဲ：{w} ခု"}
+    postCountFmt:"တင်သွင်းမှုအရေအတွက်：{n} ခု",suggestionCountFmt:"အကြံပြုချက်：{n} ခု（လက်ခံ：{a} ခု）",dutyTodayFmt:"ယနေ့တာဝန်ခံ：{name}",heatStatusFmt:"{tempLabel}：{temp}℃ / WBGT：{wbgt}℃ {lv}",hiyariCountFmt:"တင်သွင်း：{n} ခု／ဆောင်ရွက်ဆဲ：{w} ခု",manualCountFmt:"ထုတ်ပြန်ဆဲ：{n} ခု",defectCountFmt:"မှတ်တမ်း：{n} ခု",toolCountFmt:"ငှားထား：{n} ခု"}
 };
 
 /* =====================================================
@@ -615,14 +612,14 @@ const I18N = {
    ===================================================== */
 const CARD_I18N = {
   hiyari:{
-    vi:{title:"Suýt xảy ra tai nạn & Bảng an toàn",bullets:["Chia sẻ vị trí nguy hiểm và yêu cầu khắc phục","Đăng kèm ảnh, ghi lại việc cải thiện","Tìm kiếm và xem lại các trường hợp trước đây"],status:"Bài đăng tháng này: 3 ／ Đang xử lý: 1"},
-    pt:{title:"Quase-acidentes & Mural de Segurança",bullets:["Compartilhamento de locais perigosos e solicitações de correção","Publicações com fotos e registro de melhorias","Busca e consulta de casos anteriores"],status:"Publicações este mês: 3 ／ Em andamento: 1"},
-    my:{title:"အန္တရာယ်နီးစပ်မှု & ဘေးကင်းရေးဘုတ်",bullets:["အန္တရာယ်ရှိသည့်နေရာနှင့် ပြင်ဆင်ရန်တောင်းဆိုချက်များ မျှဝေခြင်း","ဓာတ်ပုံပါ တင်သွင်းမှုနှင့် တိုးတက်မှုမှတ်တမ်း","ယခင်ဖြစ်ရပ်များ ရှာဖွေကြည့်ရှုခြင်း"],status:"ယခုလ တင်သွင်းမှု：၃ ခု ／ ဆောင်ရွက်ဆဲ：၁ ခု"}
+    vi:{title:"Suýt xảy ra tai nạn & Bảng an toàn",bullets:["Chia sẻ vị trí nguy hiểm và yêu cầu khắc phục","Đăng kèm ảnh, ghi lại việc cải thiện","Tìm kiếm và xem lại các trường hợp trước đây"],status:"Số bài: 0 / Đang xử lý: 0"},
+    pt:{title:"Quase-acidentes & Mural de Segurança",bullets:["Compartilhamento de locais perigosos e solicitações de correção","Publicações com fotos e registro de melhorias","Busca e consulta de casos anteriores"],status:"Registros: 0 / Em andamento: 0"},
+    my:{title:"အန္တရာယ်နီးစပ်မှု & ဘေးကင်းရေးဘုတ်",bullets:["အန္တရာယ်ရှိသည့်နေရာနှင့် ပြင်ဆင်ရန်တောင်းဆိုချက်များ မျှဝေခြင်း","ဓာတ်ပုံပါ တင်သွင်းမှုနှင့် တိုးတက်မှုမှတ်တမ်း","ယခင်ဖြစ်ရပ်များ ရှာဖွေကြည့်ရှုခြင်း"],status:"တင်သွင်း：0 ခု／ဆောင်ရွက်ဆဲ：0 ခု"}
   },
   manual:{
-    vi:{title:"Hướng dẫn thao tác",bullets:["Video hướng dẫn dụng cụ, máy móc","Xem và tải hướng dẫn dạng PDF","Luôn cập nhật phiên bản mới nhất"],status:"Đang công khai: 12 mục"},
-    pt:{title:"Manual de operação",bullets:["Manuais em vídeo de ferramentas e máquinas","Consulta e download de manuais em PDF","Versão mais recente sempre disponível"],status:"Publicados: 12"},
-    my:{title:"လုပ်ငန်းလမ်းညွှန်စာအုပ်",bullets:["ကိရိယာ၊ စက်ယန္တရား ဗီဒီယိုလမ်းညွှန်","PDF လမ်းညွှန်ကြည့်ရှု／ဒေါင်းလုတ်ချခြင်း","နောက်ဆုံးထွက် ဗားရှင်းကို အမြဲထုတ်ပြန်"],status:"ထုတ်ပြန်ဆဲ：၁၂ ခု"}
+    vi:{title:"Hướng dẫn thao tác",bullets:["Video hướng dẫn dụng cụ, máy móc","Xem và tải hướng dẫn dạng PDF","Luôn cập nhật phiên bản mới nhất"],status:"Đang công khai: 5 mục"},
+    pt:{title:"Manual de operação",bullets:["Manuais em vídeo de ferramentas e máquinas","Consulta e download de manuais em PDF","Versão mais recente sempre disponível"],status:"Publicados: 5"},
+    my:{title:"လုပ်ငန်းလမ်းညွှန်စာအုပ်",bullets:["ကိရိယာ၊ စက်ယန္တရား ဗီဒီယိုလမ်းညွှန်","PDF လမ်းညွှန်ကြည့်ရှု／ဒေါင်းလုတ်ချခြင်း","နောက်ဆုံးထွက် ဗားရှင်းကို အမြဲထုတ်ပြန်"],status:"ထုတ်ပြန်ဆဲ：၅ ခု"}
   },
   calibration:{
     vi:{title:"Quản lý lịch hiệu chuẩn",bullets:["Hạn hiệu chuẩn dụng cụ, thiết bị đo","Tự động cảnh báo khi hết hạn","Ghi lại lịch sử hiệu chuẩn"],status:"Đang tự động kiểm tra"},
@@ -630,7 +627,7 @@ const CARD_I18N = {
     my:{title:"ကျိုက်ညှိချိန်ညှိမှု အချိန်ဇယားစီမံခန့်ခွဲမှု",bullets:["စစ်ဆေးရေးကိရိယာ၊ တိုင်းတာရေးစက်များ ကျိုက်ညှိချိန်ကာလ","သက်တမ်းကုန်ဆုံးချက် အလိုအလျောက် သတိပေးချက်","ကျိုက်ညှိမှတ်တမ်းများ မှတ်တမ်းတင်ခြင်း"],status:"အလိုအလျောက် စစ်ဆေးနေဆဲ"}
   },
   defect:{
-    vi:{title:"Chia sẻ lỗi sản xuất",bullets:["Ghi lại lỗi sản xuất, lỗi hàn","Nguyên nhân, biện pháp khắc phục và phòng ngừa","Đăng và chia sẻ ảnh lỗi"],status:"Ghi nhận tháng này: 5 mục"},
+    vi:{title:"Chia sẻ lỗi sản xuất",bullets:["Ghi lại lỗi sản xuất, lỗi hàn","Nguyên nhân, biện pháp khắc phục và phòng ngừa","Đăng và chia sẻ ảnh lỗi"],status:"Số bản ghi: 0"},
     pt:{title:"Compartilhamento de falhas de fabricação",bullets:["Registro de defeitos de fabricação e soldagem","Causa, medidas corretivas e prevenção","Registro e compartilhamento de fotos de defeitos"],status:"Registros este mês: 5"},
     my:{title:"ထုတ်လုပ်မှု အမှားမျှဝေခြင်း",bullets:["ထုတ်လုပ်မှုချို့ယွင်းချက်၊ ဂဟေဆော်မှားမှုများ မှတ်တမ်းတင်ခြင်း","အကြောင်းရင်း၊ ဖြေရှင်းချက်နှင့် ထပ်မံမဖြစ်ပွားစေရေးနည်းလမ်းများ","ချို့ယွင်းချက်ဓာတ်ပုံများ မှတ်ပုံတင်ပြီး မျှဝေခြင်း"],status:"ယခုလ မှတ်တမ်း：၅ ခု"}
   },
@@ -764,19 +761,11 @@ function saveLocal(){saveData({local:true});}
       （すでにテーブルがある場合は、下のpolicy部分だけ実行してください。
       「ログイン済みの人だけ」読み書きできる設定になっています）:
 
-      create table if not exists portal_data (
-        id text primary key,
-        data jsonb not null,
-        updated_at timestamptz default now()
-      );
-      alter table portal_data enable row level security;
-      drop policy if exists "public read" on portal_data;
-      drop policy if exists "public insert" on portal_data;
-      drop policy if exists "public update" on portal_data;
-      create policy "auth read"   on portal_data for select using (auth.role() = 'authenticated');
-      create policy "auth insert" on portal_data for insert with check (auth.role() = 'authenticated');
-      create policy "auth update" on portal_data for update using (auth.role() = 'authenticated');
-      alter publication supabase_realtime add table portal_data;
+      supabase_migration.sql（同梱）の内容をそのまま実行してください。
+      行単位保存用の3テーブル（portal_rows / portal_board / portal_config）と
+      リアクション加算用の関数 portal_react を作成し、ログイン済みの人だけが
+      読み書きできるように設定します。旧テーブル portal_data は移行元として
+      残り、初回アクセス時に自動で新テーブルへ移行されます。
 
    3) 左メニュー「Project Settings」→「API」で
       Project URL と anon public key を確認し、下の2行に貼り付ける。
@@ -828,7 +817,6 @@ let sbClient=null;
 let cloudEnabled=false;
 let cloudSyncTimer=null;
 let isApplyingRemoteData=false;
-let lastSyncedJSON=null;
 let cloudLoaded=false;      // クラウドの最新データを読み込むまでは書き込まない
 let cloudLoadRetry=0;
 let realtimeChannel=null;
@@ -849,31 +837,239 @@ function setCloudStatus(text){
   if(el) el.textContent=text;
 }
 
+/* =====================================================
+   CLOUD SYNC v2 — 行単位保存（テーブル分割）
+   ---------------------------------------------------
+   portal_rows   : 一覧系機能（ヒヤリハット・資格・校正など）の「1行＝1レコード」
+   portal_board  : 掲示板の「1投稿＝1レコード」（リアクションはSQL関数で加算）
+   portal_config : メニュー・お知らせ・朝礼ローテーション・各機能の説明文など
+   保存は「変更した行だけ」を version 付きで書き込むため、別の行を同時に
+   編集しても互いに消えません。同じ行を同時に編集した場合のみ競合として通知します。
+   ===================================================== */
+const TABLE_ROWS='portal_rows',TABLE_BOARD='portal_board',TABLE_CONFIG='portal_config';
+const LEGACY_TABLE='portal_data';   // 旧：全データ1行方式（初回移行にのみ使用）
+const NOTICE_AUTO_PREFIXES=['🔴','🟠','🌡️'];            // 自動生成アラートは共有しない
+const DERIVED_CARD_IDS=['hiyari','manual','defect','tool','improve','board','morning','heat']; // 各端末で再計算するカード状態
+const DERIVED_ROWS={                                      // 各端末で自動計算する行（共有しない）
+  morning:{'朝礼担当':'（自動計算）','次回朝礼担当':'（自動計算）'},
+  heat:{'本日の最高気温':'API自動取得','WBGT（暑さ指数）':'API自動計算\n（25未満:安全 / 25-28:注意 / 28-31:警戒 / 31以上:危険）','気象警報・注意報（気象庁）':'API自動取得'}
+};
+const LEGACY_SAMPLE_ROWS={"hiyari":[["2025/07/08","第一工場 通路","スリングベルトが床に放置されており、つまずきそうになった","ok:対応済"],["2025/07/05","溶接エリア","換気扇の停止を気づかず溶接を開始、煙充満","warn:対応中"]],"manual":[["グラインダー安全作業手順","📄 PDF","2025/06/01",""],["溶接機セッティング手順（TIG）","🎬 動画","2025/05/20",""],["クレーン玉掛け作業手順","📄 PDF","2025/04/15",""]],"calibration":[["超音波厚み計 UT-01","2024/07/10","2025/07/10","danger:期限切れ"],["デジタルノギス DN-03","2025/05/01","2025/08/01","warn:30日以内"],["トルクレンチ TW-200","2025/06/01","2025/09/01","warn:30日以内"],["マイクロメーター MM-02","2025/03/15","2026/03/15","ok:正常"]],"defect":[["2025/07/03","溶接ビード不整（アンダーカット）","電流値の設定ミス","作業前の電流確認チェックを必須化"],["2025/06/25","穴位置ズレ（±3mm超）","図面の旧版を使用","図面は最新版のみ使用・旧版を回収"]],"license":[["山田 一郎","玉掛け技能講習","2019/04/10","（無期限）","ok:有効"],["鈴木 健二","溶接技能者（JIS WES）","2023/06/01","2025/08/15","warn:60日以内"],["佐藤 誠","フォークリフト運転技能","2022/10/20","2025/09/01","warn:60日以内"],["田中 太郎","クレーン運転士（5t未満）","2021/03/15","（無期限）","ok:有効"]],"tool":[["トルクレンチ 200Nm","山田 一郎","2025/07/07","2025/07/08","ok:使用中"],["グラインダー #2","鈴木 健二","2025/07/08","2025/07/08","ok:使用中"],["デジタル水平器","佐藤 誠","2025/07/01","2025/07/03","danger:未返却（超過）"]],"improve":[["2025/06/20","溶接エリアの換気扇に「使用中」の札を掛けて、消し忘れに気づきやすくしてほしい","ok:採用","2025/06/25より導入。危険予知の観点からも有効なため即採用としました。"],["2025/06/28","工具置き場に写真付きの定位置表示（写真管理板）を設置してほしい","warn:検討中","来月の安全会議で予算含め検討します。"]]};              // 旧バージョンのサンプル行（移行時に除外）
+const LEGACY_SAMPLE_BOARD_IDS=['seed1','seed2'];
+
+/* キー順を揃えたJSON文字列（Postgresのjsonbはキー順を保持しないため、比較は必ずこれで行う） */
+function sj(v){
+  const norm=x=>Array.isArray(x)?x.map(norm):(x&&typeof x==='object'?Object.keys(x).sort().reduce((o,k)=>{o[k]=norm(x[k]);return o;},{}):x);
+  return JSON.stringify(norm(v));
+}
+const synced=new Map();       // key -> {json,version,pos,sec}  クラウド上の最新状態（自分が知る範囲）
+let currentUserEmail=null;
+let pushing=false,pushAgain=false,pushRetryTimer=null;
+let pendingRemoteSections=new Set();
+let remoteNeedsRender=false;
+let lostEdits=[];
+
+function uid(){
+  if(window.crypto&&crypto.randomUUID) return crypto.randomUUID();
+  return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+}
+function isTableSection(sec){return !!sec&&Array.isArray(sec.cols);}
+function ensureRowIds(secId,sec,seedMode){
+  if(!isTableSection(sec)) return;
+  if(!Array.isArray(sec.rows)) sec.rows=[];
+  if(!Array.isArray(sec.rowIds)) sec.rowIds=[];
+  while(sec.rowIds.length<sec.rows.length){
+    const i=sec.rowIds.length;
+    sec.rowIds.push(seedMode?`seed-${secId}-${i}`:uid());
+  }
+  if(sec.rowIds.length>sec.rows.length) sec.rowIds.length=sec.rows.length;
+}
+function isLinkable(url){
+  url=String(url||'').trim();
+  return /^https?:\/\//i.test(url)||/^(\.\/)?[\w\-.\/%]+\.pdf$/i.test(url);
+}
+function normRow(secId,row){
+  const d=DERIVED_ROWS[secId];
+  if(d&&d[row[0]]!==undefined){const r=row.slice();r[1]=d[row[0]];return r;}
+  return row;
+}
+function normCards(cards){
+  return (cards||[]).map(c=>{
+    if(!DERIVED_CARD_IDS.includes(c.id)) return c;
+    const def=DEFAULT.cards.find(x=>x.id===c.id);
+    return def?{...c,status:def.status,statusColor:def.statusColor}:c;
+  });
+}
+function secMeta(sec){const m={...sec};delete m.rows;delete m.rowIds;return m;}
+
+/* 現在のデータを「保存単位（unit）」の一覧に分解する */
+function buildUnits(data){
+  data=data||appData;
+  const units=new Map();
+  const cfg=(key,value)=>units.set('c:'+key,{table:TABLE_CONFIG,idCol:'key',id:key,body:{key,value},json:sj(value)});
+  cfg('cards',normCards(data.cards));
+  cfg('notices',(data.notices||[]).filter(n=>!NOTICE_AUTO_PREFIXES.some(p=>n.startsWith(p))));
+  cfg('rotation',data.rotation||{members:[],startDate:''});
+  Object.entries(data.sections||{}).forEach(([sid,sec])=>{
+    cfg('sec:'+sid,secMeta(sec));
+    if(isTableSection(sec)){
+      ensureRowIds(sid,sec,data.__seed);
+      sec.rows.forEach((row,i)=>{
+        const id=sec.rowIds[i],cells=normRow(sid,row);
+        units.set('r:'+id,{table:TABLE_ROWS,idCol:'id',id,sec:sid,seedPos:i,body:{id,section:sid,cells},json:sj(cells)});
+      });
+    }
+  });
+  (data.board||[]).forEach((p,i)=>{
+    const rest={...p};delete rest.reactions;
+    units.set('b:'+p.id,{table:TABLE_BOARD,idCol:'id',id:p.id,seedIdx:i,body:{id:p.id,data:rest,reactions:p.reactions||{smile:0,thanks:0,nice:0}},json:sj(rest)});
+  });
+  return units;
+}
+
+async function getUserEmail(){
+  if(currentUserEmail) return currentUserEmail;
+  try{const{data}=await sbClient.auth.getSession();currentUserEmail=(data&&data.session&&data.session.user&&data.session.user.email)||null;}catch(e){}
+  return currentUserEmail;
+}
+
+/* ---------- 読み込み ---------- */
+async function fetchAllRows(table,orderCol,asc){
+  const out=[];
+  for(let from=0;;from+=1000){
+    const{data,error}=await sbClient.from(table).select('*').order(orderCol,{ascending:asc}).range(from,from+999);
+    if(error) throw error;
+    out.push(...data);
+    if(data.length<1000) break;
+  }
+  return out;
+}
+async function fetchCloudState(){
+  const[rows,board,config]=await Promise.all([
+    fetchAllRows(TABLE_ROWS,'pos',true),
+    fetchAllRows(TABLE_BOARD,'created_at',false),
+    fetchAllRows(TABLE_CONFIG,'key',true)
+  ]);
+  return{rows,board,config};
+}
+
+/* クラウドが空のとき：旧方式（portal_data 1行）または初期データを新テーブルへ移行 */
+async function initializeCloud(){
+  let src=null;
+  try{
+    const{data}=await sbClient.from(LEGACY_TABLE).select('data').eq('id',SUPABASE_ROW_ID).maybeSingle();
+    if(data&&data.data) src=JSON.parse(sj(data.data));
+  }catch(e){/* 旧テーブルが無い場合は無視 */}
+  const isLegacy=!!src;
+  if(!src) src=JSON.parse(sj(appData));
+  const base=JSON.parse(sj(DEFAULT));
+  src.cards=src.cards||base.cards;
+  src.notices=src.notices||base.notices;
+  src.rotation=src.rotation||base.rotation;
+  src.sections=src.sections||{};
+  Object.keys(base.sections).forEach(k=>{if(!src.sections[k]) src.sections[k]=base.sections[k];});
+  if(isLegacy){
+    // 旧サンプルデータ（2025年表記のダミー行）は移行しない
+    Object.keys(LEGACY_SAMPLE_ROWS).forEach(sid=>{
+      const sec=src.sections[sid];if(!sec||!Array.isArray(sec.rows)) return;
+      const sigs=new Set(LEGACY_SAMPLE_ROWS[sid].map(r=>sj(r)));
+      sec.rows=sec.rows.filter(r=>!sigs.has(sj(r)));
+    });
+    src.board=(src.board||[]).filter(p=>!LEGACY_SAMPLE_BOARD_IDS.includes(p.id));
+  }else{
+    src.board=src.board||[];
+  }
+  src.__seed=true;
+  const units=buildUnits(src);
+  const email=await getUserEmail();
+  const now=Date.now();
+  const byTable={[TABLE_ROWS]:[],[TABLE_BOARD]:[],[TABLE_CONFIG]:[]};
+  units.forEach(u=>{
+    const body={...u.body,version:1,updated_by:email};
+    if(u.table===TABLE_ROWS) body.pos=u.seedPos;
+    if(u.table===TABLE_BOARD) body.created_at=new Date(now-(u.seedIdx||0)*1000).toISOString();
+    byTable[u.table].push(body);
+  });
+  // cards は最後に入れる（cards があれば「初期化済み」とみなされるため）
+  for(const t of [TABLE_ROWS,TABLE_BOARD]){
+    for(let i=0;i<byTable[t].length;i+=200){
+      const{error}=await sbClient.from(t).upsert(byTable[t].slice(i,i+200),{onConflict:'id',ignoreDuplicates:true});
+      if(error) throw error;
+    }
+  }
+  const cfgs=byTable[TABLE_CONFIG].filter(c=>c.key!=='cards').concat(byTable[TABLE_CONFIG].filter(c=>c.key==='cards'));
+  for(const c of cfgs){
+    const{error}=await sbClient.from(TABLE_CONFIG).upsert(c,{onConflict:'key',ignoreDuplicates:true});
+    if(error) throw error;
+  }
+}
+
+/* クラウドの内容から appData を組み立て、同期状態（synced）を更新する */
+function assembleFromCloud(state,prev){
+  const cfg={};state.config.forEach(c=>{cfg[c.key]=c;});
+  const base=JSON.parse(sj(DEFAULT));
+  synced.clear();
+  const rec=(c)=>{synced.set('c:'+c.key,{json:sj(c.value),version:c.version});return c.value;};
+  const out={
+    cards:cfg.cards?rec(cfg.cards):base.cards,
+    notices:cfg.notices?rec(cfg.notices):base.notices,
+    rotation:cfg.rotation?rec(cfg.rotation):base.rotation,
+    sections:{},board:[]
+  };
+  const ids=new Set(Object.keys(base.sections));
+  Object.keys(cfg).forEach(k=>{if(k.startsWith('sec:')) ids.add(k.slice(4));});
+  ids.forEach(id=>{
+    const c=cfg['sec:'+id];
+    if(c){
+      const sec={...rec(c)};
+      if(isTableSection(sec)){sec.rows=[];sec.rowIds=[];}
+      out.sections[id]=sec;
+    }else{
+      out.sections[id]=base.sections[id];            // クラウドに未登録の機能は初期定義を使用（差分として後で保存される）
+      if(isTableSection(out.sections[id])) ensureRowIds(id,out.sections[id]);
+    }
+  });
+  state.rows.forEach(r=>{
+    const sec=out.sections[r.section];
+    if(!sec||!cfg['sec:'+r.section]) return;
+    sec.rows.push(r.cells);sec.rowIds.push(r.id);
+    synced.set('r:'+r.id,{json:sj(r.cells),version:r.version,pos:r.pos,sec:r.section});
+  });
+  state.board.forEach(b=>{
+    out.board.push({...b.data,reactions:b.reactions||{smile:0,thanks:0,nice:0}});
+    synced.set('b:'+b.id,{json:sj(b.data),version:b.version||1});
+  });
+  // 端末ごとの値（星座・占いキャッシュ）は共有しない
+  if(prev){['horoscopeSign','horoscopeCache'].forEach(k=>{if(prev[k]!==undefined) out[k]=prev[k];});}
+  return out;
+}
+
 async function loadFromCloud(){
   if(!cloudEnabled) return;
   setCloudStatus('☁️ クラウドから読込中…');
   try{
-    const{data,error}=await sbClient.from(SUPABASE_TABLE).select('data').eq('id',SUPABASE_ROW_ID).maybeSingle();
-    if(error) throw error;
-    if(data&&data.data){
-      isApplyingRemoteData=true;
-      appData=data.data;
-      localStorage.setItem('tekken_v3',JSON.stringify(appData));
-      renderCards();renderNotices();
-      recomputeDerived();
-      isApplyingRemoteData=false;
-      lastSyncedJSON=JSON.stringify(appData);
-      cloudLoaded=true;
-      setCloudStatus('☁️ クラウド同期：有効');
-    }else{
-      // クラウド側にまだ何もない場合は、今のローカルデータを初期データとしてアップロード
-      cloudLoaded=true;
-      await pushToCloudNow();
-      setCloudStatus('☁️ クラウド同期：有効（初回アップロード）');
+    let state=await fetchCloudState();
+    let initialized=false;
+    if(!state.config.some(c=>c.key==='cards')){
+      await initializeCloud();
+      state=await fetchCloudState();
+      initialized=true;
     }
+    isApplyingRemoteData=true;
+    appData=assembleFromCloud(state,appData);
+    localStorage.setItem('tekken_v3',sj(appData));
+    renderCards();renderNotices();
+    recomputeDerived();
+    isApplyingRemoteData=false;
+    cloudLoaded=true;
+    cloudLoadRetry=0;
+    setCloudStatus(initialized?'☁️ クラウド同期：有効（新方式へ移行しました）':'☁️ クラウド同期：有効');
   }catch(e){
+    isApplyingRemoteData=false;
     console.error('クラウドからの読込に失敗しました',e);
-    setCloudStatus(`⚠️ クラウド接続に失敗：${(e&&e.message)||e}（自動で再接続します）`);
+    const hint=(e&&(e.code==='42P01'||/relation .* does not exist|Could not find the table/i.test(e.message||'')))
+      ?'（Supabaseで migration SQL を実行してください）':'';
+    setCloudStatus(`⚠️ クラウド接続に失敗：${(e&&e.message)||e}${hint}（自動で再接続します）`);
     // 混雑時でも一斉に再接続しないよう、待ち時間を延ばしながらランダムにずらして再試行
     cloudLoadRetry++;
     if(cloudLoadRetry<=6){
@@ -895,18 +1091,97 @@ function recomputeDerived(){
   }catch(e){console.error(e);}
 }
 
-async function pushToCloudNow(){
-  if(!cloudEnabled) return;
-  const json=JSON.stringify(appData);
-  if(json===lastSyncedJSON) return;
-  try{
-    const{error}=await sbClient.from(SUPABASE_TABLE).upsert({id:SUPABASE_ROW_ID,data:appData,updated_at:new Date().toISOString()});
-    if(error) throw error;
-    lastSyncedJSON=json;
-  }catch(e){
-    console.error('クラウドへの保存に失敗しました',e);
-    setCloudStatus(`⚠️ クラウド保存に失敗：${(e&&e.message)||e}`);
+/* ---------- 保存（変更した単位だけ書き込む） ---------- */
+function unitLabel(u){
+  if(u.table===TABLE_ROWS){
+    const sec=appData.sections[u.sec];const i=sec?sec.rowIds.indexOf(u.id):-1;
+    const row=i>=0?sec.rows[i]:null;
+    const title=(sec&&sec.cols&&sec.cols[0])||'';
+    return `${(cardTitleOf(u.sec))}：${row?(row.find(v=>v&&!/^\d{4}[\/-]/.test(v))||row[0]||''):''}`.slice(0,60);
   }
+  if(u.table===TABLE_BOARD) return '掲示板の投稿';
+  return `設定（${u.id}）`;
+}
+function cardTitleOf(sid){const c=appData.cards.find(x=>x.id===sid);return c?c.title:sid;}
+
+async function pushToCloudNow(){
+  if(!cloudEnabled||!cloudLoaded||isApplyingRemoteData) return;
+  if(pushing){pushAgain=true;return;}
+  pushing=true;
+  const conflicts=[];
+  let fatal=null;
+  try{
+    const email=await getUserEmail();
+    const units=buildUnits();
+    const snap=new Map(synced);          // 送信準備時点のクラウド状態
+    let seq=0;
+    for(const[k,u] of units){
+      const s=synced.get(k),s0=snap.get(k);
+      // 準備中に他の人の変更が届いた単位は、古い内容で上書きしないよう今回は送らず、次回に回す
+      if(!!s!==!!s0||(s&&s0&&s.version!==s0.version)){pushAgain=true;continue;}
+      if(s&&s.json===u.json) continue;
+      try{
+        if(!s){
+          const body={...u.body,version:1,updated_by:email};
+          if(u.table===TABLE_ROWS) body.pos=Date.now()*1000+(seq++);
+          const{error}=await sbClient.from(u.table).insert(body);
+          if(error){ if(error.code==='23505'){conflicts.push(u);continue;} throw error; }
+          synced.set(k,{json:u.json,version:1,pos:body.pos,sec:u.sec});
+        }else{
+          const upd={updated_by:email,version:s.version+1};
+          if(u.table===TABLE_ROWS) upd.cells=u.body.cells;
+          else if(u.table===TABLE_BOARD) upd.data=u.body.data;
+          else upd.value=u.body.value;
+          const{data,error}=await sbClient.from(u.table).update(upd).eq(u.idCol,u.id).eq('version',s.version).select('version');
+          if(error) throw error;
+          if(!data||!data.length){conflicts.push(u);continue;}
+          synced.set(k,{...s,json:u.json,version:data[0].version});
+        }
+      }catch(e){fatal=e;break;}
+    }
+    if(!fatal){
+      // 削除：クラウドにあるがローカルから消えた単位（保存中に他の人の変更が届いても誤って消さないよう、最新の状態で判定）
+      const latest=buildUnits();
+      for(const[k,s] of Array.from(synced)){
+        if(latest.has(k)||k.startsWith('c:')) continue;
+        const table=k.startsWith('r:')?TABLE_ROWS:TABLE_BOARD;
+        const id=k.slice(2);
+        const{error}=await sbClient.from(table).delete().eq('id',id);
+        if(error){fatal=error;break;}
+        synced.delete(k);
+      }
+    }
+  }catch(e){fatal=e;}
+  pushing=false;
+  if(fatal){
+    console.error('クラウドへの保存に失敗しました',fatal);
+    setCloudStatus(`⚠️ クラウド保存に失敗：${(fatal&&fatal.message)||fatal}（再試行します）`);
+    clearTimeout(pushRetryTimer);
+    pushRetryTimer=setTimeout(pushToCloudNow,10000);
+    return;
+  }
+  if(conflicts.length){
+    const names=Array.from(new Set(conflicts.map(unitLabel))).slice(0,5).join('\n・');
+    await reloadAfterConflict();
+    alert('⚠️ 他の人が先に同じ項目を更新していたため、次の項目は最新の内容に置き換えました。\n必要なら内容を確認して、もう一度入力してください。\n\n・'+names);
+  }else{
+    const n=new Date();
+    setCloudStatus(`☁️ クラウド同期：有効（保存 ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}）`);
+  }
+  if(pushAgain){pushAgain=false;pushToCloud();}
+}
+
+async function reloadAfterConflict(){
+  try{
+    const state=await fetchCloudState();
+    isApplyingRemoteData=true;
+    appData=assembleFromCloud(state,appData);
+    localStorage.setItem('tekken_v3',sj(appData));
+    renderCards();renderNotices();recomputeDerived();
+    const m=document.getElementById('section-modal');
+    if(m&&m.classList.contains('active')&&currentOpenSectionId) openSection(currentOpenSectionId);
+  }catch(e){console.error(e);}
+  isApplyingRemoteData=false;
 }
 
 function pushToCloud(){
@@ -915,38 +1190,136 @@ function pushToCloud(){
   cloudSyncTimer=setTimeout(pushToCloudNow,1500);
 }
 
-let pendingRemoteData=null;
+/* ---------- 他の端末の変更を反映（Realtime） ---------- */
 let realtimeApplyTimer=null;
 
 function subscribeCloudRealtime(){
   if(!cloudEnabled||realtimeChannel) return;
-  realtimeChannel=sbClient.channel('portal_data_changes')
-    .on('postgres_changes',{event:'*',schema:'public',table:SUPABASE_TABLE,filter:`id=eq.${SUPABASE_ROW_ID}`},payload=>{
-      if(!payload.new||!payload.new.data) return;
-      const incomingJSON=JSON.stringify(payload.new.data);
-      if(incomingJSON===lastSyncedJSON) return; // 自分の変更なので無視
-      lastSyncedJSON=incomingJSON;
-      pendingRemoteData=payload.new.data;
-      // 短時間に複数人の変更が届いても、まとめて1回だけ再描画する（多人数同時アクセス対策）
-      clearTimeout(realtimeApplyTimer);
-      realtimeApplyTimer=setTimeout(applyPendingRemoteData,300);
-    })
+  realtimeChannel=sbClient.channel('portal_changes')
+    .on('postgres_changes',{event:'*',schema:'public',table:TABLE_ROWS},p=>handleRemote(p,applyRemoteRow))
+    .on('postgres_changes',{event:'*',schema:'public',table:TABLE_BOARD},p=>handleRemote(p,applyRemoteBoard))
+    .on('postgres_changes',{event:'*',schema:'public',table:TABLE_CONFIG},p=>handleRemote(p,applyRemoteConfig))
     .subscribe();
 }
-
-function applyPendingRemoteData(){
-  if(!pendingRemoteData) return;
+function handleRemote(payload,fn){
+  try{
+    const sec=fn(payload);
+    if(sec===null||sec===undefined) return;      // 自分の変更の反響など、反映不要
+    remoteNeedsRender=true;
+    pendingRemoteSections.add(sec);
+    // 短時間に複数人の変更が届いても、まとめて1回だけ再描画する（多人数同時アクセス対策）
+    clearTimeout(realtimeApplyTimer);
+    realtimeApplyTimer=setTimeout(renderRemoteChanges,300);
+  }catch(e){console.error('Realtime反映エラー',e);}
+}
+function applyRemoteRow(p){
+  if(p.eventType==='DELETE'){
+    const id=p.old&&p.old.id;if(!id) return null;
+    synced.delete('r:'+id);
+    for(const[sid,sec] of Object.entries(appData.sections)){
+      if(!sec.rowIds) continue;
+      const i=sec.rowIds.indexOf(id);
+      if(i>=0){sec.rows.splice(i,1);sec.rowIds.splice(i,1);return sid;}
+    }
+    return null;
+  }
+  const r=p.new;if(!r) return null;
+  const sec=appData.sections[r.section];if(!sec||!isTableSection(sec)) return null;
+  ensureRowIds(r.section,sec);
+  const k='r:'+r.id,json=sj(r.cells),s=synced.get(k);
+  if(s&&s.version>=r.version&&s.json===json) return null;   // 自分の変更
+  if(s&&s.version>r.version) return null;                    // 古い通知
+  const i=sec.rowIds.indexOf(r.id);
+  if(i>=0&&sj(normRow(r.section,sec.rows[i]))===json){        // 自分の保存の反響（内容が同じ）
+    synced.set(k,{json,version:r.version,pos:r.pos,sec:r.section});
+    return null;
+  }
+  synced.set(k,{json,version:r.version,pos:r.pos,sec:r.section});
+  if(i>=0){
+    // 自分の未保存（送信待ち）の変更があった場合は、最新を優先して後で知らせる
+    if(s&&sj(normRow(r.section,sec.rows[i]))!==s.json) lostEdits.push((cardTitleOf(r.section))+'：'+(r.cells.find(v=>v&&!/^\d{4}[\/-]/.test(v))||''));
+    sec.rows[i]=r.cells;
+  }
+  else{
+    // pos の昇順になる位置へ挿入（未保存の自分の新規行は末尾側に残す）
+    let at=sec.rowIds.findIndex(id=>{const x=synced.get('r:'+id);return x&&x.pos!==undefined&&x.pos>r.pos;});
+    if(at<0) at=sec.rowIds.findIndex(id=>!synced.has('r:'+id));
+    if(at<0) at=sec.rows.length;
+    sec.rows.splice(at,0,r.cells);sec.rowIds.splice(at,0,r.id);
+  }
+  return r.section;
+}
+function applyRemoteBoard(p){
+  if(p.eventType==='DELETE'){
+    const id=p.old&&p.old.id;if(!id) return null;
+    synced.delete('b:'+id);
+    const before=appData.board.length;
+    appData.board=appData.board.filter(x=>x.id!==id);
+    return appData.board.length!==before?'board':null;
+  }
+  const b=p.new;if(!b) return null;
+  const k='b:'+b.id,json=sj(b.data),s=synced.get(k);
+  const cur=appData.board.find(x=>x.id===b.id);
+  const reactions=b.reactions||{smile:0,thanks:0,nice:0};
+  if(cur){
+    const reactChanged=sj(cur.reactions)!==sj(reactions);
+    const dataChanged=!s||s.json!==json;
+    if(!reactChanged&&!dataChanged) return null;
+    Object.assign(cur,b.data,{reactions});
+    synced.set(k,{json,version:b.version||1});
+    return 'board';
+  }
+  synced.set(k,{json,version:b.version||1});
+  appData.board.unshift({...b.data,reactions});
+  return 'board';
+}
+function applyRemoteConfig(p){
+  if(p.eventType==='DELETE') return null;
+  const c=p.new;if(!c) return null;
+  const k='c:'+c.key,json=sj(c.value),s=synced.get(k);
+  if(s&&s.version>=c.version&&s.json===json) return null;
+  if(s&&s.version>c.version) return null;
+  const lu=buildUnits().get(k);
+  if(lu&&lu.json===json){synced.set(k,{json,version:c.version});return null;}   // 自分の保存の反響
+  synced.set(k,{json,version:c.version});
+  if(c.key==='cards'){appData.cards=c.value;return '__cards';}
+  if(c.key==='notices'){appData.notices=c.value;return '__notices';}
+  if(c.key==='rotation'){appData.rotation=c.value;return '__rotation';}
+  if(c.key.startsWith('sec:')){
+    const id=c.key.slice(4),cur=appData.sections[id]||{};
+    const sec={...c.value};
+    if(isTableSection(sec)){sec.rows=cur.rows||[];sec.rowIds=cur.rowIds||[];}
+    appData.sections[id]=sec;
+    return id;
+  }
+  return null;
+}
+function renderRemoteChanges(){
+  if(!remoteNeedsRender) return;
+  remoteNeedsRender=false;
+  const changed=pendingRemoteSections;pendingRemoteSections=new Set();
   isApplyingRemoteData=true;
-  appData=pendingRemoteData;
-  pendingRemoteData=null;
-  localStorage.setItem('tekken_v3',JSON.stringify(appData));
+  localStorage.setItem('tekken_v3',sj(appData));
   renderCards();renderNotices();
   recomputeDerived();
   const secModal=document.getElementById('section-modal');
-  if(secModal&&secModal.classList.contains('active')&&currentOpenSectionId){
-    openSection(currentOpenSectionId);
+  if(secModal&&secModal.classList.contains('active')&&currentOpenSectionId&&changed.has(currentOpenSectionId)){
+    if(currentOpenSectionId==='board'){
+      if(boardActiveTab==='view') openSection('board');   // 投稿の入力中は再描画しない
+    }else{
+      // 入力中の内容を消さないよう再描画せず、注意書きだけ更新する
+      const note=secModal.querySelector('.edit-conflict-note');
+      if(note){
+        note.textContent='⚠️ 他の人がこの画面の内容を更新しました。保存しても他の人の変更は消えません（同じ行を編集していた場合のみ確認が出ます）。最新の内容を見るには閉じて開き直してください。';
+        note.style.background='#ffebee';note.style.borderColor='#ef9a9a';note.style.color='#b71c1c';
+      }
+    }
   }
   isApplyingRemoteData=false;
+  if(lostEdits.length){
+    const names=Array.from(new Set(lostEdits)).slice(0,5).join('\n・');lostEdits=[];
+    setTimeout(()=>alert('⚠️ 保存前に他の人が同じ行を更新したため、次の項目は最新の内容に置き換わりました。\n必要なら内容を確認してもう一度入力してください。\n\n・'+names),50);
+  }
   setCloudStatus('☁️ 他の端末の変更を反映しました');
   setTimeout(()=>setCloudStatus('☁️ クラウド同期：有効'),3000);
 }
@@ -1417,7 +1790,7 @@ function setLang(lang){
   document.getElementById('edit-toggle').textContent=isEditMode?L.editEnd:L.editMode;
   document.getElementById('lang-btn').textContent=L.langBtn;
   document.getElementById('translate-btn').textContent=L.transBtn;
-  document.querySelector('footer').textContent=L.footer;
+  document.querySelector('footer').textContent=L.footer.replace('{year}',new Date().getFullYear());
   document.querySelector('.hdr-left h1').textContent=L.siteTitle;
   document.getElementById('global-search').placeholder=L.searchPlaceholder;
   document.getElementById('reorder-btn').textContent=L.reorderBtn;
@@ -1451,6 +1824,7 @@ function refreshDynamicStatuses(){
   if(appData.cards.find(c=>c.id==='board')) updateBoardCardStatus();
   if(appData.sections['improve']) updateImproveCardStatus();
   if(appData.sections['hiyari']) updateHiyariCardStatus();
+  updateCountCards();
 }
 
 // 気象データ表示（天気の説明・WBGTバッジ・熱中症カード）を再取得なしで現在の言語に更新
@@ -1875,7 +2249,7 @@ function openSection(id){
   const warn=document.createElement('div');
   warn.className='edit-conflict-note';
   warn.style.cssText='background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#6d4c00;';
-  warn.textContent='⚠️ 他の人が編集中の可能性があります。保存前に一度再読み込みして最新の内容を確認してください（後から保存した内容で上書きされます）。';
+  warn.textContent='ℹ️ 他の人と同時に編集しても、別の行の変更はそれぞれ保存されます。同じ行を同時に編集した場合のみ、保存時に確認が出ます。';
   body.appendChild(warn);
 
   const wrap=document.createElement('div');wrap.innerHTML=buildTable(id);body.appendChild(wrap);
@@ -1934,7 +2308,7 @@ function buildRowCard(id,sec,row,ri){
     }else if(id==='manual'&&colName==='リンク'){
       // リンク列：URLがあれば「開く」リンクを表示、空なら「準備中」表示（クリックできるデッドリンクは出さない）
       const url=String(cell||'').trim();
-      const ok=/^https?:\/\//i.test(url);
+      const ok=isLinkable(url);
       const status=ok
         ?`<a href="${escA(url)}" target="_blank" rel="noopener" style="font-size:12px;">🔗 開く</a>`
         :`<span style="font-size:12px;color:var(--text-sub);">🛠 準備中</span>`;
@@ -1945,10 +2319,11 @@ function buildRowCard(id,sec,row,ri){
     }
     return `<div class="field-group"><label>${escH(colName)}</label>${inputHtml}</div>`;
   }).join('');
-  return `<div class="row-card-item">
+  const rid=(sec.rowIds&&sec.rowIds[ri])||'';
+  return `<div class="row-card-item" data-rid="${escH(rid)}" data-orig="${escH(JSON.stringify(row))}">
     <div class="row-card-item-head">
       <span class="row-card-num">${ri+1}件目</span>
-      <button class="row-del" onclick="delRow('${id}',${ri})">✕ 削除</button>
+      <button class="row-del" onclick="delRow('${id}','${escH(rid)}')">✕ 削除</button>
     </div>
     <div class="row-card-fields">${fields}</div>
   </div>`;
@@ -1970,6 +2345,23 @@ function updateImproveCardStatus(){
 }
 
 /* ヒヤリハットカードのステータス（投稿件数／対応中件数）を実データから再計算 */
+/* 作業マニュアル（リンク登録済みの件数）・製造ミス・工具貸出の件数を実データから再計算 */
+function updateCountCards(){
+  const L=I18N[currentLang]||I18N.ja;
+  const set=(cid,text)=>{const c=appData.cards.find(x=>x.id===cid);if(c) c.status=text;};
+  const man=appData.sections['manual'];
+  if(man) set('manual',fmtStr(L.manualCountFmt,{n:man.rows.filter(r=>isLinkable(r[3])).length}));
+  const def=appData.sections['defect'];
+  if(def) set('defect',fmtStr(L.defectCountFmt,{n:def.rows.length}));
+  const tool=appData.sections['tool'];
+  if(tool){
+    const bi=tool.colTypes.indexOf('badge');
+    const lending=tool.rows.filter(r=>!/返却済/.test((r[bi]||'').split(':')[1]||'')).length;
+    set('tool',fmtStr(L.toolCountFmt,{n:lending}));
+  }
+  saveLocal();renderCards();
+}
+
 function updateHiyariCardStatus(){
   const sec=appData.sections['hiyari'];if(!sec) return;
   const total=sec.rows.length;
@@ -1989,9 +2381,10 @@ function todayJPDate(){
 
 function addTableRow(id){
   const sec=appData.sections[id];
+  ensureRowIds(id,sec);
   const ri=sec.rows.length;
   const newRow=sec.colTypes.map(t=>t==='badge'?'ok:':(t==='date'?todayJPDate():''));
-  sec.rows.push(newRow);
+  sec.rows.push(newRow);sec.rowIds.push(uid());
   const tb=document.getElementById(`tb-${id}`);if(!tb) return;
   const wrap=document.createElement('div');
   wrap.innerHTML=buildRowCard(id,sec,newRow,ri);
@@ -2000,38 +2393,75 @@ function addTableRow(id){
   if(id==='hiyari') updateHiyariCardStatus();
 }
 
-function delRow(id,ri){
+function delRow(id,rid){
   showConfirm('この行を削除しますか？',()=>{
-    appData.sections[id].rows.splice(ri,1);saveData();openSection(id);
+    const sec=appData.sections[id];ensureRowIds(id,sec);
+    const ri=sec.rowIds.indexOf(rid);
+    if(ri>=0){sec.rows.splice(ri,1);sec.rowIds.splice(ri,1);}
+    saveData();openSection(id);
+    refreshDynamicStatuses();
     if(id==='improve') updateImproveCardStatus();
     if(id==='hiyari') updateHiyariCardStatus();
+  });
+}
+
+/* 入力内容があるか（日付と状態の初期値だけの行は「空」とみなす） */
+function isMeaningfulRow(sec,row){
+  return sec.colTypes.some((t,i)=>{
+    const v=String(row[i]==null?'':row[i]);
+    if(t==='badge') return (v.split(':')[1]||'').trim()!=='';
+    if(t==='date') return false;
+    return v.trim()!=='';
   });
 }
 
 function saveTableEdit(id){
   const sec=appData.sections[id];
   const tb=document.getElementById(`tb-${id}`);if(!tb) return;
-  sec.rows=[];
-  tb.querySelectorAll('.row-card-item').forEach(card=>{
-    const row=sec.colTypes.map((type,ci)=>{
-      if(type==='badge'){
-        const s=card.querySelector(`select[data-col="${ci}"]`);
-        const l=card.querySelector(`input[data-col="${ci}"][data-bl]`);
-        return`${s?s.value:'ok'}:${l?l.value.trim():''}`;
-      }else if(type==='textarea'){
-        const ta=card.querySelector(`textarea[data-col="${ci}"]`);return ta?ta.value.trim():'';
-      }else if(type==='date'){
-        const inp=card.querySelector(`input[type="date"][data-col="${ci}"]`);
-        return inp&&inp.value?fromISODate(inp.value):'';
-      }
-      const inp=card.querySelector(`input[type="text"][data-col="${ci}"]:not([data-bl])`);return inp?inp.value.trim():'';
-    });
-    if(row.some(v=>v)) sec.rows.push(row);
+  ensureRowIds(id,sec);
+  const readCard=card=>sec.colTypes.map((type,ci)=>{
+    if(type==='badge'){
+      const s=card.querySelector(`select[data-col="${ci}"]`);
+      const l=card.querySelector(`input[data-col="${ci}"][data-bl]`);
+      return`${s?s.value:'ok'}:${l?l.value.trim():''}`;
+    }else if(type==='textarea'){
+      const ta=card.querySelector(`textarea[data-col="${ci}"]`);return ta?ta.value.trim():'';
+    }else if(type==='date'){
+      const inp=card.querySelector(`input[type="date"][data-col="${ci}"]`);
+      return inp&&inp.value?fromISODate(inp.value):'';
+    }
+    const inp=card.querySelector(`input[type="text"][data-col="${ci}"]:not([data-bl])`);return inp?inp.value.trim():'';
   });
-  saveData();autoAlerts();
-  if(id==='improve') updateImproveCardStatus();
-  if(id==='hiyari') updateHiyariCardStatus();
-  alert('✅ 保存しました');closeModal('section-modal');
+  // 画面を開いてから「自分が編集した行」だけを保存対象にする（他の人が更新した別の行は上書きしない）
+  const edits=[];const conflicts=[];
+  tb.querySelectorAll('.row-card-item').forEach(card=>{
+    const rid=card.dataset.rid,orig=card.dataset.orig,dom=readCard(card);
+    const edited=JSON.stringify(dom)!==orig;
+    const idx=sec.rowIds.indexOf(rid);
+    if(edited&&idx>=0&&JSON.stringify(sec.rows[idx])!==orig) conflicts.push(dom.find(v=>v&&!/^\d{4}[\/-]/.test(v))||'(無題)');
+    edits.push({rid,dom,edited});
+  });
+  const finish=()=>{
+    edits.forEach(e=>{
+      const idx=sec.rowIds.indexOf(e.rid);
+      if(e.edited){
+        const empty=!isMeaningfulRow(sec,e.dom);
+        if(idx>=0){ if(empty){sec.rows.splice(idx,1);sec.rowIds.splice(idx,1);} else sec.rows[idx]=e.dom; }
+        else if(!empty){ sec.rows.push(e.dom);sec.rowIds.push(e.rid); }
+      }else if(idx>=0&&!isMeaningfulRow(sec,sec.rows[idx])){
+        sec.rows.splice(idx,1);sec.rowIds.splice(idx,1);     // 追加しただけで未入力の行は破棄
+      }
+    });
+    saveData();autoAlerts();
+    if(id==='improve') updateImproveCardStatus();
+    if(id==='hiyari') updateHiyariCardStatus();
+    refreshDynamicStatuses();
+    alert('✅ 保存しました');closeModal('section-modal');
+  };
+  if(conflicts.length){
+    const names=conflicts.slice(0,3).join('、')+(conflicts.length>3?' ほか':'');
+    showConfirm(`他の人が先に更新した行があります（${names}）。\nあなたの内容で上書きしますか？\n「キャンセル」を選ぶと保存せず編集画面に戻ります。`,finish);
+  }else finish();
 }
 
 /* =====================================================
@@ -2173,7 +2603,16 @@ function reactPost(postId,type){
     reacted[postId].push(type);
     post.reactions[type]=(post.reactions[type]||0)+1;
   }
-  saveReacted(reacted);saveData();openSection('board');
+  saveReacted(reacted);
+  openSection('board');
+  // 同時に押されても数が消えないよう、サーバー側で加算する（SQL関数 portal_react）
+  if(cloudEnabled&&cloudLoaded){
+    const delta=idx>=0?-1:1;
+    sbClient.rpc('portal_react',{p_id:postId,p_type:type,p_delta:delta}).then(({data,error})=>{
+      if(error){console.error('リアクション保存失敗',error);return;}
+      if(data){post.reactions=data;}
+    });
+  }
 }
 
 function deleteBoardPost(id){
@@ -2216,7 +2655,7 @@ function renderHoroscope(container){
 
 async function fetchHoroscope(sign,resultEl,forceRefresh){
   resultEl.textContent='🔮 占い中…';
-  appData.horoscopeSign=sign;saveData();
+  appData.horoscopeSign=sign;saveLocal();
 
   // 同じ星座・同じ日付なら再取得せずキャッシュを表示（API制限対策・オフライン対応）
   const now=new Date();
@@ -2242,7 +2681,7 @@ async function fetchHoroscope(sign,resultEl,forceRefresh){
       keys.sort((a,b)=>appData.horoscopeCache[a].time-appData.horoscopeCache[b].time);
       delete appData.horoscopeCache[keys[0]];
     }
-    saveData();
+    saveLocal();
     resultEl.textContent=ja||enText;
   }catch(e){
     const msg=(e&&e.message)?e.message:'ネットワークエラー';
@@ -2397,6 +2836,7 @@ function startApp(){
   if(appStarted) return;
   appStarted=true;
   initFactorySelect();
+  document.querySelector('footer').textContent=(I18N[currentLang]||I18N.ja).footer.replace('{year}',new Date().getFullYear());
   renderNotices();
   renderCards();
   if(cloudEnabled){

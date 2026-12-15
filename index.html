@@ -2811,8 +2811,9 @@ document.addEventListener('keydown',e=>{
 
 /* 確認ダイアログ（window.confirmはサンドボックス環境等でブロックされる場合があるため、独自UIで代替） */
 let _confirmCallback=null;
-function showConfirm(message,onConfirm){
+function showConfirm(message,onConfirm,okLabel){
   document.getElementById('confirm-message').textContent=message;
+  document.getElementById('confirm-ok-btn').textContent=okLabel||'削除する';
   _confirmCallback=onConfirm;
   openModal('confirm-modal');
 }
@@ -2908,7 +2909,7 @@ async function doLogin(){
 async function doLogout(){
   showConfirm('ログアウトしますか？',async()=>{
     await sbClient.auth.signOut();
-  });
+  },'ログアウトする');
 }
 
 async function doForgotPassword(){

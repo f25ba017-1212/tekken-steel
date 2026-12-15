@@ -1,0 +1,19 @@
+# Supabase keep-alive: 無料プランは約7日間アクセスがないとプロジェクトが一時停止するため、
+# 毎日1回 REST API を叩いて停止を防ぐ。monoxerX と同じ仕組み。
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: '17 21 * * *'  # 06:17 JST daily
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/portal_rows?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "HTTP $code"
+          test "$code" = "200"
